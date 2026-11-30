@@ -16,7 +16,7 @@ const featuredProjects = projects.filter((project) => project.featured);
       {site.name}
     </h1>
     <p class="text-[15px] sm:text-base text-[var(--fg-secondary)] leading-[1.82] max-w-2xl">
-      上班族，平时折腾 AI 工具、多 Agent 开发工作流与顺手的自用小软件。把真正跑通的经验写下来，替时间有限的同行筛掉一点噪音。短想法通常发在 X，长一些的笔记和开源项目留在这里。
+      上班族，平时折腾 AI 工具、多 Agent 开发工作流与顺手的自用小软件。把真正跑通的经验写下来，替时间有限的同行筛掉一点噪音。短想法通常发在 X，这里放精选文章、开源项目和自用工具栈。
     </p>
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm pt-1">
       <a
@@ -36,6 +36,14 @@ const featuredProjects = projects.filter((project) => project.featured);
         GitHub ↗
       </a>
       <a
+        href={site.blogUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
+      >
+        技术博客 ↗
+      </a>
+      <a
         href={site.rssPath}
         class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
       >
@@ -51,7 +59,7 @@ const featuredProjects = projects.filter((project) => project.featured);
   </section>
 
   <section class="border-t border-[var(--border)] pt-10 mt-12">
-    <div class="flex items-baseline justify-between gap-4 mb-6">
+    <div class="flex items-baseline justify-between gap-4 mb-2">
       <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)]">
         近期文章
       </h2>
@@ -59,9 +67,17 @@ const featuredProjects = projects.filter((project) => project.featured);
         href="/posts"
         class="text-xs text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
       >
-        全部文章 →
+        本站文章 →
       </a>
     </div>
+    <p class="mb-6 text-sm leading-relaxed text-[var(--fg-secondary)]">
+      完整的实践笔记与排障记录收在<a
+        href={site.blogUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors"
+      >技术博客 ↗</a>。
+    </p>
 
     <div class="divide-y divide-[var(--border)]">
       {
