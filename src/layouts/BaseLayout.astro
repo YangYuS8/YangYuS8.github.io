@@ -1,35 +1,63 @@
 ---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
+  ogType?: 'website' | 'article';
+  canonicalPath?: string;
 }
 
 const {
-  title = 'Classified Personnel File',
-  description = 'Dossier-styled personal archive interface.'
+  title,
+  description = site.description,
+  ogType = 'website',
+  canonicalPath = Astro.url.pathname,
 } = Astro.props;
+
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const canonicalUrl = new URL(canonicalPath, site.url).toString();
+const rssUrl = new URL(site.rssPath, site.url).toString();
 ---
 
 <!doctype html>
-<html lang="en" class="h-full bg-dossier-ink text-dossier-paper">
+<html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={rssUrl} />
+
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={site.name} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored ? stored === 'dark' : prefersDark;
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="min-h-full bg-dossier-ink font-mono text-dossier-paper antialiased">
-    <div class="dossier-shell">
-      <div class="dossier-scanlines" aria-hidden="true"></div>
-      <div class="dossier-watermark" aria-hidden="true">ARCHIVE // PERSONNEL FILE</div>
-      <div class="relative min-h-screen">
-        <main class="mx-auto min-h-screen w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          <slot />
-        </main>
-      </div>
-    </div>
+  <body class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)] antialiased">
+    <Header />
+    <main class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

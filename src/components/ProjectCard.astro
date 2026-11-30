@@ -1,0 +1,67 @@
+---
+import { site } from '../data/site';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const primaryHref = project.url ?? project.repo;
+const hasExternalSite = Boolean(project.url && project.url !== site.url);
+---
+
+<article
+  class="border border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--bg-elevated)] rounded-lg p-5 transition-colors flex flex-col justify-between gap-4"
+>
+  <div class="space-y-2.5">
+    <div class="flex items-start justify-between gap-3">
+      <h3 class="text-[15px] font-medium tracking-tight text-[var(--fg)] leading-snug">
+        <a
+          href={primaryHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[var(--accent)] transition-colors"
+        >
+          {project.name}
+        </a>
+      </h3>
+      <span
+        class="font-mono text-[11px] px-2 py-0.5 rounded border border-[var(--border)] text-[var(--fg-muted)] whitespace-nowrap shrink-0"
+      >
+        {project.status}
+      </span>
+    </div>
+    <p class="text-sm text-[var(--fg-secondary)] leading-relaxed">
+      {project.description}
+    </p>
+  </div>
+
+  <div class="flex items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+    <ul class="flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-[11px] text-[var(--fg-muted)]">
+      {project.tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+    <div class="flex items-center gap-3 text-xs font-mono shrink-0">
+      {
+        hasExternalSite && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
+          >
+            主页 ↗
+          </a>
+        )
+      }
+      <a
+        href={project.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
+      >
+        源码 ↗
+      </a>
+    </div>
+  </div>
+</article>

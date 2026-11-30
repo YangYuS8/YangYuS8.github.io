@@ -1,23 +1,36 @@
+import typography from '@tailwindcss/typography';
+
+/** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}'],
   theme: {
     extend: {
-      colors: {
-        dossier: {
-          ink: 'var(--dossier-ink)',
-          inkSoft: 'var(--dossier-ink-soft)',
-          panel: 'var(--dossier-panel)',
-          paper: 'var(--dossier-paper)',
-          muted: 'var(--dossier-paper-dim)',
-          accent: 'var(--dossier-accent)',
-          line: 'var(--dossier-panel-edge)',
-          alert: 'var(--dossier-alert)'
-        }
+      fontFamily: {
+        sans: [
+          'ui-sans-serif',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          '"PingFang SC"',
+          '"Hiragino Sans GB"',
+          '"Microsoft YaHei"',
+          '"Noto Sans SC"',
+          'sans-serif',
+        ],
+        mono: [
+          'ui-monospace',
+          'SFMono-Regular',
+          '"JetBrains Mono"',
+          '"Cascadia Mono"',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
+        ],
       },
-      boxShadow: {
-        dossier: 'var(--dossier-shadow)'
-      }
-    }
+    },
   },
-  plugins: []
+  plugins: [typography],
 };

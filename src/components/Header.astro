@@ -1,0 +1,43 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { label: '文章', href: '/posts', active: pathname.startsWith('/posts') },
+  { label: '项目', href: '/projects', active: pathname.startsWith('/projects') },
+  { label: '关于', href: '/about', active: pathname.startsWith('/about') },
+];
+---
+
+<header class="border-b border-[var(--border)]">
+  <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a
+      href="/"
+      class="font-semibold tracking-tight text-[15px] text-[var(--fg)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0"
+    >
+      {site.name}
+    </a>
+
+    <nav aria-label="主导航" class="flex items-center gap-4 sm:gap-6 shrink-0">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.active ? 'page' : undefined}
+            class:list={[
+              'text-sm whitespace-nowrap transition-colors',
+              item.active
+                ? 'text-[var(--fg)] font-medium underline decoration-[var(--accent)] decoration-2 underline-offset-[6px]'
+                : 'text-[var(--fg-secondary)] hover:text-[var(--fg)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
