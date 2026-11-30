@@ -8,11 +8,12 @@ const navItems = [
   { label: '文章', href: '/posts', active: pathname.startsWith('/posts') },
   { label: '项目', href: '/projects', active: pathname.startsWith('/projects') },
   { label: '关于', href: '/about', active: pathname.startsWith('/about') },
+  { label: '技术博客', href: site.blogUrl, external: true },
 ];
 ---
 
 <header class="border-b border-[var(--border)]">
-  <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+  <div class="max-w-3xl mx-auto px-3 min-[360px]:px-5 sm:px-6 h-16 flex items-center justify-between gap-2">
     <a
       href="/"
       class="font-semibold tracking-tight text-[15px] text-[var(--fg)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0"
@@ -20,11 +21,13 @@ const navItems = [
       {site.name}
     </a>
 
-    <nav aria-label="主导航" class="flex items-center gap-4 sm:gap-6 shrink-0">
+    <nav aria-label="主导航" class="flex items-center gap-2 min-[360px]:gap-4 sm:gap-6 shrink-0">
       {
         navItems.map((item) => (
           <a
             href={item.href}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
             aria-current={item.active ? 'page' : undefined}
             class:list={[
               'text-sm whitespace-nowrap transition-colors',
