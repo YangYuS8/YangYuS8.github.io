@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+
+const featuredProjects = projects.filter((project) => project.featured);
+const otherProjects = projects.filter((project) => !project.featured);
+---
+
+<BaseLayout title="项目" description="公开维护的小工具、脚本规则与实验项目。" canonicalPath="/projects">
+  <header class="space-y-3 pb-8 border-b border-[var(--border)]">
+    <div class="flex items-baseline justify-between gap-4">
+      <h1 class="text-2xl font-semibold tracking-tight text-[var(--fg)]">项目</h1>
+      <a
+        href={site.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+      >
+        GitHub @{site.githubHandle} ↗
+      </a>
+    </div>
+    <p class="text-sm text-[var(--fg-secondary)] leading-relaxed">
+      日常顺手写的小软件、规则配置与实验仓库，全部源码托管在 GitHub。
+    </p>
+  </header>
+
+  <section class="mt-10">
+    <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)] mb-5">
+      精选项目
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {featuredProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  {
+    otherProjects.length > 0 && (
+      <section class="border-t border-[var(--border)] pt-10 mt-12">
+        <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)] mb-5">
+          其他开源与实验项目
+        </h2>
+
+        <div class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          {otherProjects.map((project) => {
+            const hasExternalSite = Boolean(project.url && project.url !== site.url);
+            return (
+              <article class="py-5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <h3 class="text-[15px] font-medium text-[var(--fg)]">
+                      <a
+                        href={project.url ?? project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hover:text-[var(--accent)] transition-colors"
+                      >
+                        {project.name}
+                      </a>
+                    </h3>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-[var(--border)] text-[var(--fg-muted)]">
+                      {project.status}
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-3 font-mono text-xs shrink-0">
+                    {hasExternalSite && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
+                      >
+                        主页 ↗
+                      </a>
+                    )}
+                    <a
+                      href={project.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
+                    >
+                      源码 ↗
+                    </a>
+                  </div>
+                </div>
+                <p class="text-sm text-[var(--fg-secondary)] leading-relaxed">
+                  {project.description}
+                </p>
+                <ul class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-[var(--fg-muted)]">
+                  {project.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

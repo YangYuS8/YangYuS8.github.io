@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { estimateReadingTime, formatMonthDay, getPublishedPosts } from '../../utils/posts';
+
+const posts = await getPublishedPosts();
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'));
+
+const postsByYear = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  const group = postsByYear.get(year) ?? [];
+  group.push(post);
+  postsByYear.set(year, group);
+}
+const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
+---
+
+<BaseLayout title="文章" description="实践笔记、工作流记录与建站手记。" canonicalPath="/posts">
+  <header class="space-y-3 pb-8 border-b border-[var(--border)]">
+    <div class="flex items-baseline justify-between gap-4">
+      <h1 class="text-2xl font-semibold tracking-tight text-[var(--fg)]">文章</h1>
+      <a
+        href={site.rssPath}
+        class="font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+      >
+        RSS 订阅
+      </a>
+    </div>
+    <p class="text-sm text-[var(--fg-secondary)] leading-relaxed">
+      记录真实跑通的工具配置、开发工作流与长期手记。共 <span class="font-mono tabular-nums">{posts.length}</span> 篇。
+    </p>
+  </header>
+
+  {
+    allTags.length > 0 && (
+      <div class="flex flex-wrap items-center gap-2 py-6 border-b border-[var(--border)]" role="group" aria-label="按标签筛选文章">
+        <button
+          type="button"
+          data-tag-filter="__all__"
+          data-active="true"
+          class="tag-filter-btn px-2.5 py-1 rounded-md border text-xs font-mono transition-colors border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)]"
+        >
+          全部 <span class="tabular-nums opacity-75">{posts.length}</span>
+        </button>
+        {allTags.map(([tag, count]) => (
+          <button
+            type="button"
+            data-tag-filter={tag}
+            data-active="false"
+            class="tag-filter-btn px-2.5 py-1 rounded-md border text-xs font-mono transition-colors border-[var(--border)] text-[var(--fg-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+          >
+            #{tag} <span class="tabular-nums opacity-75">{count}</span>
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="mt-10 space-y-12" id="posts-list">
+    {
+      years.map((year) => {
+        const yearPosts = postsByYear.get(year) ?? [];
+        return (
+          <section class="year-group space-y-4" data-year={year}>
+            <h2 class="font-mono text-xs tracking-wider text-[var(--fg-muted)] tabular-nums">
+              {year}
+            </h2>
+            <div class="divide-y divide-[var(--border)] border-t border-[var(--border)]">
+              {yearPosts.map((post) => (
+                <article
+                  class="post-item py-5"
+                  data-tags={JSON.stringify(post.data.tags)}
+                >
+                  <div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-6">
+                    <time
+                      datetime={post.data.date.toISOString()}
+                      class="font-mono text-xs text-[var(--fg-muted)] tabular-nums shrink-0 sm:w-14"
+                    >
+                      {formatMonthDay(post.data.date)}
+                    </time>
+                    <div class="min-w-0 flex-1 space-y-1.5">
+                      <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="text-base font-medium text-[var(--fg)]">
+                          <a
+                            href={`/posts/${post.id}`}
+                            class="hover:text-[var(--accent)] transition-colors"
+                          >
+                            {post.data.title}
+                          </a>
+                        </h3>
+                        <span class="font-mono text-xs text-[var(--fg-muted)] shrink-0">
+                          {estimateReadingTime(post.body)}
+                        </span>
+                      </div>
+                      <p class="text-sm text-[var(--fg-secondary)] leading-relaxed">
+                        {post.data.description}
+                      </p>
+                      {post.data.tags.length > 0 && (
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {post.data.tags.map((tag) => (
+                            <span class="font-mono text-[11px] text-[var(--fg-muted)]">
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <p id="posts-empty" class="hidden py-12 text-sm text-[var(--fg-muted)]">
+    当前标签下暂无文章。
+  </p>
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.tag-filter-btn'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.post-item'));
+    const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('.year-group'));
+    const emptyEl = document.getElementById('posts-empty');
+
+    const activeClasses = ['border-[var(--fg)]', 'bg-[var(--fg)]', 'text-[var(--bg)]'];
+    const inactiveClasses = [
+      'border-[var(--border)]',
+      'text-[var(--fg-secondary)]',
+      'hover:border-[var(--border-strong)]',
+      'hover:text-[var(--fg)]',
+    ];
+
+    function applyFilter(selectedTag: string, syncUrl = true) {
+      let visibleCount = 0;
+
+      for (const btn of buttons) {
+        const isActive = btn.dataset.tagFilter === selectedTag;
+        btn.dataset.active = isActive ? 'true' : 'false';
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        btn.classList.add(...(isActive ? activeClasses : inactiveClasses));
+      }
+
+      for (const item of items) {
+        const tags: string[] = JSON.parse(item.dataset.tags || '[]');
+        const matched = selectedTag === '__all__' || tags.includes(selectedTag);
+        item.classList.toggle('hidden', !matched);
+        if (matched) visibleCount += 1;
+      }
+
+      for (const group of yearGroups) {
+        const hasVisible = Boolean(group.querySelector('.post-item:not(.hidden)'));
+        group.classList.toggle('hidden', !hasVisible);
+      }
+
+      emptyEl?.classList.toggle('hidden', visibleCount > 0);
+
+      if (syncUrl) {
+        const url = new URL(window.location.href);
+        if (selectedTag === '__all__') {
+          url.searchParams.delete('tag');
+        } else {
+          url.searchParams.set('tag', selectedTag);
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.tagFilter || '__all__');
+      });
+    }
+
+    const initialTag = new URLSearchParams(window.location.search).get('tag');
+    if (initialTag && buttons.some((b) => b.dataset.tagFilter === initialTag)) {
+      applyFilter(initialTag, false);
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+
+const currentYear = 2026;
+---
+
+<footer class="border-t border-[var(--border)]">
+  <div
+    class="max-w-3xl mx-auto px-5 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--fg-muted)]"
+  >
+    <p class="font-mono tabular-nums">
+      © {currentYear} {site.name} · {site.domain}
+    </p>
+    <div class="flex items-center gap-5">
+      <a
+        href={site.xUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--fg)] transition-colors"
+      >
+        X
+      </a>
+      <a
+        href={site.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--fg)] transition-colors"
+      >
+        GitHub
+      </a>
+      <a href={site.rssPath} class="hover:text-[var(--fg)] transition-colors">
+        RSS
+      </a>
+    </div>
+  </div>
+</footer>
