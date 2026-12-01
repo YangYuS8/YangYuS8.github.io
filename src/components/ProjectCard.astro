@@ -12,8 +12,23 @@ const hasExternalSite = Boolean(project.url && project.url !== site.url);
 ---
 
 <article
-  class="border border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--bg-elevated)] rounded-lg p-5 transition-colors flex flex-col justify-between gap-4"
+  class:list={[
+    'border border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--bg-elevated)] rounded-lg p-5 transition-colors gap-4',
+    project.image
+      ? 'grid sm:col-span-2 sm:grid-cols-[2fr_3fr] sm:gap-x-5'
+      : 'flex flex-col justify-between',
+  ]}
 >
+  {project.image && (
+    <img
+      src={project.image.src}
+      alt={project.image.alt}
+      width={project.image.width}
+      height={project.image.height}
+      decoding="async"
+      class="w-full h-auto rounded-md border border-[var(--border)] sm:row-span-2 sm:self-center"
+    />
+  )}
   <div class="space-y-2.5">
     <div class="flex items-start justify-between gap-3">
       <h3 class="text-[15px] font-medium tracking-tight text-[var(--fg)] leading-snug">
@@ -37,7 +52,10 @@ const hasExternalSite = Boolean(project.url && project.url !== site.url);
     </p>
   </div>
 
-  <div class="flex items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+  <div class:list={[
+    'flex gap-3 pt-3 border-t border-[var(--border)]',
+    project.image ? 'flex-col items-start' : 'items-center justify-between',
+  ]}>
     <ul class="flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-[11px] text-[var(--fg-muted)]">
       {project.tags.map((tag) => <li>{tag}</li>)}
     </ul>
@@ -50,7 +68,7 @@ const hasExternalSite = Boolean(project.url && project.url !== site.url);
             rel="noopener noreferrer"
             class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
           >
-            主页 ↗
+            {project.urlLabel ?? '主页'} ↗
           </a>
         )
       }
