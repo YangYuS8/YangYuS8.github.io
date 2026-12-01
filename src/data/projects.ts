@@ -6,6 +6,8 @@ export interface Project {
   status: ProjectStatus;
   tags: string[];
   url?: string;
+  urlLabel?: string;
+  image?: { src: string; alt: string; width: number; height: number };
   repo: string;
   featured: boolean;
 }
@@ -23,6 +25,22 @@ export interface Project {
  * }
  */
 export const projects: Project[] = [
+  {
+    name: 'Monolith CRT · Layout 2A',
+    description: '基于 ESP32-S3 的分体式桌面 AI 状态控制台：build123d 参数化零干涉 CAD（7 件可打印结构 + 180 项互检）、Blender 5.3 Cycles 棚拍渲染、Three.js 3D 交互展厅与 Windows 实时遥测仿真器，MIT 开源。',
+    status: '维护中',
+    tags: ['ESP32-S3', 'build123d', 'Blender 5.3', 'Three.js', 'MicroPython'],
+    url: 'https://yangyus8.github.io/monolith-crt/',
+    urlLabel: '3D 交互展厅',
+    repo: 'https://github.com/YangYuS8/monolith-crt',
+    image: {
+      src: '/images/monolith-crt-hero.webp',
+      alt: 'Monolith CRT 控制台的棚拍渲染，左侧透明机壳露出 ESP32-S3，右侧屏幕显示遥测波形。',
+      width: 1600,
+      height: 1200,
+    },
+    featured: true,
+  },
   {
     name: 'lwe',
     description: 'Linux 桌面端 Wallpaper Engine 壁纸浏览、管理与应用工具，基于 Rust 与 Tauri 构建。',
