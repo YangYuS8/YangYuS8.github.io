@@ -52,7 +52,7 @@ export const projects: Project[] = [
   },
   {
     name: 'YangYuS8.github.io',
-    description: '当前个人站点源码，采用极简瑞士阅读排版，用于长期沉淀文章、项目与工具栈记录。',
+    description: '当前个人站点源码，采用温暖编辑杂志排版，用于长期沉淀文章、项目与工具栈记录。',
     status: '维护中',
     tags: ['Astro', 'Tailwind CSS', 'TypeScript'],
     url: 'https://yangyus8.top',

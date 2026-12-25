@@ -31,6 +31,9 @@ const rssUrl = new URL(site.rssPath, site.url).toString();
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href={rssUrl} />
@@ -40,6 +43,7 @@ const rssUrl = new URL(site.rssPath, site.url).toString();
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="zh_CN" />
 
     <script is:inline>
       (function () {
@@ -54,8 +58,9 @@ const rssUrl = new URL(site.rssPath, site.url).toString();
     </script>
   </head>
   <body class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)] antialiased">
+    <a href="#main" class="skip-link">跳到正文</a>
     <Header />
-    <main class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
+    <main id="main" class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
       <slot />
     </main>
     <Footer />

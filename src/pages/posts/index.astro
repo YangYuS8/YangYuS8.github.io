@@ -24,17 +24,20 @@ const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
 ---
 
 <BaseLayout title="文章" description="实践笔记、工作流记录与建站手记。" canonicalPath="/posts">
-  <header class="space-y-3 pb-8 border-b border-[var(--border)]">
-    <div class="flex items-baseline justify-between gap-4">
-      <h1 class="text-2xl font-semibold tracking-tight text-[var(--fg)]">文章</h1>
+  <header class="pb-8 border-b border-[var(--border)]">
+    <p class="eyebrow">Writing</p>
+    <div class="mt-3 flex items-baseline justify-between gap-4">
+      <h1 class="font-display text-3xl sm:text-4xl tracking-tight text-[var(--fg)]">
+        文章
+      </h1>
       <a
         href={site.rssPath}
-        class="font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+        class="link-arrow"
       >
-        RSS 订阅
+        RSS 订阅 <span class="arrow" aria-hidden="true">↗</span>
       </a>
     </div>
-    <p class="text-sm text-[var(--fg-secondary)] leading-relaxed">
+    <p class="mt-4 text-sm text-[var(--fg-secondary)] leading-relaxed">
       记录真实跑通的工具配置、开发工作流与长期手记。共 <span class="font-mono tabular-nums">{posts.length}</span> 篇。
     </p>
   </header>
@@ -74,7 +77,7 @@ const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
               {year}
             </h2>
             <div class="divide-y divide-[var(--border)] border-t border-[var(--border)]">
-              {yearPosts.map((post) => (
+          {yearPosts.map((post) => (
                 <article
                   class="post-item py-5"
                   data-tags={JSON.stringify(post.data.tags)}
@@ -88,7 +91,7 @@ const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
                     </time>
                     <div class="min-w-0 flex-1 space-y-1.5">
                       <div class="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 class="text-base font-medium text-[var(--fg)]">
+                        <h3 class="font-display text-lg font-medium leading-snug text-[var(--fg)]">
                           <a
                             href={`/posts/${post.id}`}
                             class="hover:text-[var(--accent)] transition-colors"

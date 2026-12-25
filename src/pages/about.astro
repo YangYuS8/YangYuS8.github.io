@@ -27,15 +27,25 @@ const toolstack = [
 ---
 
 <BaseLayout title="关于" description="关于 YangYuS8 与日常自用工具栈。" canonicalPath="/about">
-  <header class="space-y-3 pb-8 border-b border-[var(--border)]">
-    <h1 class="text-2xl font-semibold tracking-tight text-[var(--fg)]">关于</h1>
-    <p class="text-sm text-[var(--fg-secondary)] leading-relaxed">
-      站主自述、自用工具栈与长期联系入口。
-    </p>
+  <header class="pb-8 border-b border-[var(--border)]">
+    <p class="eyebrow">About</p>
+    <div class="mt-3 flex items-start justify-between gap-5">
+      <div>
+        <h1
+          class="font-display text-3xl sm:text-4xl tracking-tight text-[var(--fg)]"
+        >
+          关于
+        </h1>
+        <p class="mt-3 text-sm text-[var(--fg-secondary)] leading-relaxed">
+          站主自述、自用工具栈与长期联系入口。
+        </p>
+      </div>
+      <span class="seal shrink-0" aria-hidden="true">Y8</span>
+    </div>
   </header>
 
   {/* 个人简介区：可按需直接调整下方段落文案 */}
-  <section class="mt-8 space-y-4 text-[15px] sm:text-base text-[var(--fg-secondary)] leading-[1.82]">
+  <section class="mt-8 space-y-4 text-[15px] sm:text-base text-[var(--fg-secondary)] leading-[1.85]">
     <p>
       我是 <strong class="font-medium text-[var(--fg)]">{site.name}</strong>，一名普通上班族，平时主要在折腾 AI 效率工具、多 Agent 开发工作流，以及自己日常会用到的桌面与命令行小软件。
     </p>
@@ -44,32 +54,41 @@ const toolstack = [
         href={site.xUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)]"
+        class="text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors"
         >{site.xHandle}</a
       >）。这个主站放精选文章、开源项目和自用工具栈。具体的配置步骤和排障记录，我都整理在<a
         href={site.blogUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)]"
+        class="text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors"
       >技术博客（{new URL(site.blogUrl).hostname}）</a>。
     </p>
   </section>
 
-  <section class="border-t border-[var(--border)] pt-10 mt-12">
-    <div class="flex items-baseline justify-between gap-4 mb-5">
-      <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)]">
-        自用工具栈
-      </h2>
-      <span class="font-mono text-xs text-[var(--fg-muted)]">持续更新</span>
+  <section class="border-t border-[var(--border)] pt-9 mt-14 sm:mt-16">
+    <div class="flex items-end justify-between gap-4 mb-5">
+      <div>
+        <p class="eyebrow">Stack</p>
+        <h2 class="mt-2 font-display text-2xl tracking-tight text-[var(--fg)]">
+          自用工具栈
+        </h2>
+      </div>
+      <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--fg-muted)]">
+        持续更新
+      </span>
     </div>
 
-    <div class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+    <div class="divide-y divide-[var(--border)] border-t border-[var(--border)]">
       {
         toolstack.map((item) => (
           <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
             <div class="sm:col-span-4">
-              <p class="font-mono text-xs text-[var(--fg-muted)]">{item.category}</p>
-              <p class="mt-0.5 text-sm font-medium text-[var(--fg)]">{item.name}</p>
+              <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]">
+                {item.category}
+              </p>
+              <p class="mt-1 font-display text-base font-medium text-[var(--fg)]">
+                {item.name}
+              </p>
             </div>
             <p class="sm:col-span-8 text-sm text-[var(--fg-secondary)] leading-relaxed">
               {item.detail}
@@ -80,14 +99,17 @@ const toolstack = [
     </div>
   </section>
 
-  <section class="border-t border-[var(--border)] pt-10 mt-12">
-    <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)] mb-5">
+  <section class="border-t border-[var(--border)] pt-9 mt-14 sm:mt-16">
+    <p class="eyebrow">Contact</p>
+    <h2 class="mt-2 font-display text-2xl tracking-tight text-[var(--fg)] mb-5">
       联系与关注
     </h2>
 
-    <div class="divide-y divide-[var(--border)] border-y border-[var(--border)] text-sm">
+    <div class="divide-y divide-[var(--border)] border-t border-[var(--border)] text-sm">
       <div class="py-3.5 flex items-center justify-between gap-4">
-        <span class="font-mono text-xs text-[var(--fg-muted)]">X (Twitter)</span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--fg-muted)]">
+          X (Twitter)
+        </span>
         <a
           href={site.xUrl}
           target="_blank"
@@ -98,7 +120,9 @@ const toolstack = [
         </a>
       </div>
       <div class="py-3.5 flex items-center justify-between gap-4">
-        <span class="font-mono text-xs text-[var(--fg-muted)]">GitHub</span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--fg-muted)]">
+          GitHub
+        </span>
         <a
           href={site.githubUrl}
           target="_blank"
@@ -109,7 +133,9 @@ const toolstack = [
         </a>
       </div>
       <div class="py-3.5 flex items-center justify-between gap-4">
-        <span class="font-mono text-xs text-[var(--fg-muted)]">RSS</span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--fg-muted)]">
+          RSS
+        </span>
         <a
           href={site.rssPath}
           class="font-mono text-xs text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
