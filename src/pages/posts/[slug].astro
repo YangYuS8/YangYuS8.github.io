@@ -60,7 +60,7 @@ const readingTime = estimateReadingTime(post.body);
             {post.data.tags.map((tag) => (
               <a
                 href={`/posts?tag=${encodeURIComponent(tag)}`}
-                class="font-mono text-xs px-2.5 py-1 rounded-full border border-[var(--border)] text-[var(--fg-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                class="font-mono text-xs px-2.5 py-1 rounded border border-[var(--border)] text-[var(--fg-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
               >
                 #{tag}
               </a>
@@ -73,7 +73,7 @@ const readingTime = estimateReadingTime(post.body);
     {
       tocHeadings.length > 0 && (
         <>
-          <details class="xl:hidden mt-8 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-3">
+          <details class="xl:hidden mt-8 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-3">
             <summary class="cursor-pointer select-none font-mono text-xs uppercase tracking-wider text-[var(--fg-secondary)]">
               目录（{tocHeadings.length}）
             </summary>
@@ -128,7 +128,7 @@ const readingTime = estimateReadingTime(post.body);
               {newerPost && (
                 <a
                   href={`/posts/${newerPost.id}`}
-                  class="group card-lift block border border-[var(--border)] rounded-xl p-4 bg-[var(--bg-elevated)]"
+                  class="group card-lift block border border-[var(--border)] rounded-lg p-4 bg-[var(--bg-elevated)]"
                 >
                   <span class="block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--fg-muted)]">
                     ← 较新一篇
@@ -143,7 +143,7 @@ const readingTime = estimateReadingTime(post.body);
               {olderPost && (
                 <a
                   href={`/posts/${olderPost.id}`}
-                  class="group card-lift block border border-[var(--border)] rounded-xl p-4 text-left sm:text-right bg-[var(--bg-elevated)]"
+                  class="group card-lift block border border-[var(--border)] rounded-lg p-4 text-left sm:text-right bg-[var(--bg-elevated)]"
                 >
                   <span class="block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--fg-muted)]">
                     较早一篇 →

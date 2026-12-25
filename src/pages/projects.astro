@@ -10,10 +10,9 @@ const otherProjects = projects.filter((project) => !project.featured);
 
 <BaseLayout title="项目" description="公开维护的小工具、脚本规则与实验项目。" canonicalPath="/projects">
   <header class="pb-8 border-b border-[var(--border)]">
-    <p class="eyebrow">Works</p>
-    <div class="mt-3 flex items-baseline justify-between gap-4">
+    <div class="flex items-baseline justify-between gap-4">
       <h1
-        class="font-display text-3xl sm:text-4xl tracking-tight text-[var(--fg)]"
+        class="section-title font-display text-3xl sm:text-4xl text-[var(--fg)]"
       >
         项目
       </h1>
@@ -33,7 +32,7 @@ const otherProjects = projects.filter((project) => !project.featured);
 
   <section class="mt-10">
     <h2
-      class="font-display text-2xl tracking-tight text-[var(--fg)] mb-5"
+      class="section-title font-display text-2xl text-[var(--fg)] mb-5"
     >
       精选项目
     </h2>
@@ -49,8 +48,7 @@ const otherProjects = projects.filter((project) => !project.featured);
   {
     otherProjects.length > 0 && (
       <section class="border-t border-[var(--border)] pt-9 mt-14 sm:mt-16">
-        <p class="eyebrow">Archive</p>
-        <h2 class="mt-2 font-display text-2xl tracking-tight text-[var(--fg)] mb-5">
+        <h2 class="section-title font-display text-2xl text-[var(--fg)] mb-5">
           其他开源与实验项目
         </h2>
 
@@ -64,7 +62,7 @@ const otherProjects = projects.filter((project) => !project.featured);
                     <span class="font-mono text-[11px] tracking-[0.12em] text-[var(--accent)]">
                       {String(featuredProjects.length + i + 1).padStart(2, '0')}
                     </span>
-                    <h3 class="font-display text-lg font-medium text-[var(--fg)]">
+                    <h3 class="font-display text-lg font-semibold text-[var(--fg)]">
                       <a
                         href={project.url ?? project.repo}
                         target="_blank"
@@ -74,7 +72,8 @@ const otherProjects = projects.filter((project) => !project.featured);
                         {project.name}
                       </a>
                     </h3>
-                    <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-[var(--fg-muted)]">
+                      <span class="h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden="true"></span>
                       {project.status}
                     </span>
                   </div>
