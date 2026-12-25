@@ -1,0 +1,131 @@
+---
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+---
+
+<div class="command-menu" id="command-menu" hidden>
+  <div class="command-backdrop" data-command-close></div>
+
+  <div
+    class="command-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="command-title"
+  >
+    <div class="command-head">
+      <span class="mono-label" id="command-title">YANGYUS8 / COMMAND</span>
+      <button
+        type="button"
+        class="command-close"
+        data-command-close
+        aria-label="关闭菜单"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div class="command-search">
+      <span aria-hidden="true">⌕</span>
+      <input
+        id="command-input"
+        type="search"
+        placeholder="搜索页面、项目、链接…"
+        aria-label="搜索页面、项目、链接"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <div class="command-body" id="command-body">
+      <div class="command-group" data-command-group>
+        <p class="command-group-label">导航</p>
+        <div class="command-items">
+          <a class="command-item" href="/" data-command-item data-keywords="首页 home">
+            首页 <span>HOME</span>
+          </a>
+          <a class="command-item" href="/projects" data-command-item data-keywords="项目 work 作品">
+            项目 <span>WORK</span>
+          </a>
+          <a class="command-item" href="/about" data-command-item data-keywords="关于 about 工具栈">
+            关于 <span>ABOUT</span>
+          </a>
+          <a class="command-item" href="/posts" data-command-item data-keywords="文章 writing notes">
+            文章 <span>WRITING</span>
+          </a>
+          <a
+            class="command-item"
+            href={site.blogUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-command-item
+            data-keywords="技术博客 blog 实践笔记"
+          >
+            技术博客 <span>BLOG ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="command-group" data-command-group>
+        <p class="command-group-label">项目</p>
+        <div class="command-items">
+          {
+            projects.map((project) => (
+              <a
+                class="command-item"
+                href={project.url ?? project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-command-item
+                data-keywords={`${project.name} ${project.tags.join(' ')} ${project.kicker ?? ''}`}
+              >
+                {project.name} <span>{project.kicker ?? project.status} ↗</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="command-group" data-command-group>
+        <p class="command-group-label">联系</p>
+        <div class="command-items">
+          <a
+            class="command-item"
+            href={site.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-command-item
+            data-keywords="github 代码 仓库"
+          >
+            GitHub <span>@{site.githubHandle} ↗</span>
+          </a>
+          <a
+            class="command-item"
+            href={site.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-command-item
+            data-keywords="x twitter 社交"
+          >
+            X <span>{site.xHandle} ↗</span>
+          </a>
+          <a
+            class="command-item"
+            href={site.rssPath}
+            data-command-item
+            data-keywords="rss 订阅 feed"
+          >
+            RSS <span>/rss.xml</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="command-empty" id="command-empty" hidden>没有找到结果。</p>
+    </div>
+
+    <div class="command-foot">
+      <span>↑↓ 选择</span>
+      <span>↵ 打开</span>
+      <span>ESC 关闭</span>
+    </div>
+  </div>
+</div>

@@ -7,10 +7,7 @@ export default defineConfig({
   integrations: [tailwind(), sitemap()],
   markdown: {
     shikiConfig: {
-      themes: {
-        light: 'github-light',
-        dark: 'github-dark',
-      },
+      theme: 'github-dark',
       wrap: false,
     },
   },
