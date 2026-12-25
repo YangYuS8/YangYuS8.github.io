@@ -1,27 +1,24 @@
 ---
-import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
 
 const pathname = Astro.url.pathname;
 
 const navItems = [
-  { label: '文章', href: '/posts', active: pathname.startsWith('/posts') },
   { label: '项目', href: '/projects', active: pathname.startsWith('/projects') },
   { label: '关于', href: '/about', active: pathname.startsWith('/about') },
-  { label: '技术博客', href: site.blogUrl, external: true },
+  { label: '文章', href: '/posts', active: pathname.startsWith('/posts') },
+  { label: '博客', href: site.blogUrl, external: true },
 ];
 ---
 
-<header class="border-b border-[var(--border)]">
-  <div class="max-w-3xl mx-auto px-3 min-[360px]:px-5 sm:px-6 h-16 flex items-center justify-between gap-2">
-    <a
-      href="/"
-      class="font-semibold tracking-tight text-[15px] text-[var(--fg)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0"
-    >
-      {site.name}
+<header class="site-header" id="site-header">
+  <div class="container-site header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} 首页`}>
+      <span class="brand-mark">Y8</span>
+      <span>{site.name}</span>
     </a>
 
-    <nav aria-label="主导航" class="flex items-center gap-2 min-[360px]:gap-4 sm:gap-6 shrink-0">
+    <nav class="desktop-nav" aria-label="主导航">
       {
         navItems.map((item) => (
           <a
@@ -29,18 +26,24 @@ const navItems = [
             target={item.external ? '_blank' : undefined}
             rel={item.external ? 'noopener noreferrer' : undefined}
             aria-current={item.active ? 'page' : undefined}
-            class:list={[
-              'text-sm whitespace-nowrap transition-colors',
-              item.active
-                ? 'text-[var(--fg)] font-medium underline decoration-[var(--accent)] decoration-2 underline-offset-[6px]'
-                : 'text-[var(--fg-secondary)] hover:text-[var(--fg)]',
-            ]}
           >
             {item.label}
+            {item.external && <span aria-hidden="true"> ↗</span>}
           </a>
         ))
       }
-      <ThemeToggle />
     </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="kbd-btn"
+        data-command-open
+        aria-label="打开菜单与搜索"
+      >
+        <span class="hide-mobile">⌘K</span>
+        <span class="show-mobile">MENU</span>
+      </button>
+    </div>
   </div>
 </header>

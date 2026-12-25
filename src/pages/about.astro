@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
+import { getGithubStats } from '../utils/github';
+
+const stats = await getGithubStats();
 
 const toolstack = [
   {
@@ -27,96 +30,121 @@ const toolstack = [
 ---
 
 <BaseLayout title="关于" description="关于 YangYuS8 与日常自用工具栈。" canonicalPath="/about">
-  <header class="space-y-3 pb-8 border-b border-[var(--border)]">
-    <h1 class="text-2xl font-semibold tracking-tight text-[var(--fg)]">关于</h1>
-    <p class="text-sm text-[var(--fg-secondary)] leading-relaxed">
-      站主自述、自用工具栈与长期联系入口。
-    </p>
-  </header>
-
-  {/* 个人简介区：可按需直接调整下方段落文案 */}
-  <section class="mt-8 space-y-4 text-[15px] sm:text-base text-[var(--fg-secondary)] leading-[1.82]">
-    <p>
-      我是 <strong class="font-medium text-[var(--fg)]">{site.name}</strong>，一名普通上班族，平时主要在折腾 AI 效率工具、多 Agent 开发工作流，以及自己日常会用到的桌面与命令行小软件。
-    </p>
-    <p>
-      平时大部分零碎观察、工具试用体验和即时想法会先发在 X（<a
-        href={site.xUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)]"
-        >{site.xHandle}</a
-      >）。这个主站放精选文章、开源项目和自用工具栈。具体的配置步骤和排障记录，我都整理在<a
-        href={site.blogUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)]"
-      >技术博客（{new URL(site.blogUrl).hostname}）</a>。
-    </p>
+  <section class="page-hero">
+    <div class="container-site">
+      <p class="mono-label"><span class="accent">ABOUT</span> / WHOAMI</p>
+      <h1 class="page-title">关于<span class="accent">.</span></h1>
+      <p class="page-lead">开发者 / 运维 / 独立构建者。</p>
+    </div>
   </section>
 
-  <section class="border-t border-[var(--border)] pt-10 mt-12">
-    <div class="flex items-baseline justify-between gap-4 mb-5">
-      <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)]">
-        自用工具栈
-      </h2>
-      <span class="font-mono text-xs text-[var(--fg-muted)]">持续更新</span>
-    </div>
+  <section class="page-body">
+    <div class="container-site">
+      <div class="about-grid">
+        <div class="about-main">
+          <p>
+            我是 <strong>{site.name}</strong>，一名普通上班族，也是开发者 / 运维。平时主要在折腾 AI 效率工具、多 Agent 开发工作流，以及自己日常会用到的桌面与命令行小软件。
+          </p>
+          <p>
+            平时大部分零碎观察、工具试用体验和即时想法会先发在 X（<a
+              href={site.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              >{site.xHandle}</a
+            >）。这个主站放精选文章、开源项目和自用工具栈。具体的配置步骤和排障记录，我都整理在<a
+              href={site.blogUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              >技术博客（{new URL(site.blogUrl).hostname}）</a
+            >。
+          </p>
+          <p>
+            我喜欢把重复的事情自动化，也喜欢把复杂系统做得顺手。写代码、配环境、排障、做界面，本质上都是在解决同一件事：让系统按照人的预期运转。
+          </p>
+          <p>
+            如果你也在折腾类似的东西，或者想一起做点有意思的项目，欢迎通过 X 或 GitHub 找到我。
+          </p>
+        </div>
 
-    <div class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
-      {
-        toolstack.map((item) => (
-          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
-            <div class="sm:col-span-4">
-              <p class="font-mono text-xs text-[var(--fg-muted)]">{item.category}</p>
-              <p class="mt-0.5 text-sm font-medium text-[var(--fg)]">{item.name}</p>
+        <aside class="about-side">
+          <div class="about-card">
+            <p class="mono-label accent">OPEN SOURCE</p>
+            <div class="stats-grid">
+              <div>
+                <div class="stat-number">{stats.repos}</div>
+                <div class="stat-label">REPOS</div>
+              </div>
+              <div>
+                <div class="stat-number">{stats.stars}</div>
+                <div class="stat-label">STARS</div>
+              </div>
+              <div>
+                <div class="stat-number">{stats.followers}</div>
+                <div class="stat-label">FOLLOWERS</div>
+              </div>
             </div>
-            <p class="sm:col-span-8 text-sm text-[var(--fg-secondary)] leading-relaxed">
-              {item.detail}
-            </p>
+            <p class="bento-note">GitHub @{site.githubHandle} · since {stats.since}</p>
           </div>
-        ))
-      }
-    </div>
-  </section>
 
-  <section class="border-t border-[var(--border)] pt-10 mt-12">
-    <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)] mb-5">
-      联系与关注
-    </h2>
+          <div class="about-card">
+            <p class="mono-label accent">CONTACT</p>
+            <div class="now-list">
+              <a
+                class="now-item"
+                href={site.xUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="now-dot" aria-hidden="true"></span>
+                <span class="now-title">X</span>
+                <span class="now-meta">{site.xHandle}</span>
+                <span class="now-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a
+                class="now-item"
+                href={site.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="now-dot" aria-hidden="true"></span>
+                <span class="now-title">GitHub</span>
+                <span class="now-meta">@{site.githubHandle}</span>
+                <span class="now-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="now-item" href={site.rssPath}>
+                <span class="now-dot" aria-hidden="true"></span>
+                <span class="now-title">RSS</span>
+                <span class="now-meta">{site.domain}{site.rssPath}</span>
+                <span class="now-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
 
-    <div class="divide-y divide-[var(--border)] border-y border-[var(--border)] text-sm">
-      <div class="py-3.5 flex items-center justify-between gap-4">
-        <span class="font-mono text-xs text-[var(--fg-muted)]">X (Twitter)</span>
-        <a
-          href={site.xUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
-        >
-          {site.xHandle} ↗
-        </a>
-      </div>
-      <div class="py-3.5 flex items-center justify-between gap-4">
-        <span class="font-mono text-xs text-[var(--fg-muted)]">GitHub</span>
-        <a
-          href={site.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
-        >
-          github.com/{site.githubHandle} ↗
-        </a>
-      </div>
-      <div class="py-3.5 flex items-center justify-between gap-4">
-        <span class="font-mono text-xs text-[var(--fg-muted)]">RSS</span>
-        <a
-          href={site.rssPath}
-          class="font-mono text-xs text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
-        >
-          {site.domain}{site.rssPath}
-        </a>
-      </div>
+      <section class="about-tools">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="mono-label"><span class="accent">STACK</span> / DAILY TOOLS</p>
+            <h2 class="section-title">自用工具栈</h2>
+          </div>
+          <p class="section-desc">持续更新。只留下真的在日常使用、并且愿意长期维护的东西。</p>
+        </div>
+
+        <div>
+          {
+            toolstack.map((item) => (
+              <div class="tool-row">
+                <div>
+                  <p class="tool-category">{item.category}</p>
+                  <p class="tool-name">{item.name}</p>
+                </div>
+                <p class="tool-detail">{item.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
     </div>
   </section>
 </BaseLayout>

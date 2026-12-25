@@ -1,6 +1,8 @@
 # YangYuS8.github.io (`yangyus8.top`)
 
-基于 Astro + Tailwind CSS 的极简个人站，托管于 GitHub Pages。
+基于 Astro + Tailwind CSS 的深色作品集风格个人站，托管于 GitHub Pages。
+
+视觉方向：黑底、荧光绿强调、Clash Display / General Sans / JetBrains Mono 自托管字体、项目封面、滚动揭示与悬浮预览。字体文件在 `public/fonts/`，来源与许可见该目录 README。
 
 ## 本地开发
 

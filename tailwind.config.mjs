@@ -7,12 +7,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        display: [
+          '"Clash Display"',
+          '"PingFang SC"',
+          '"Hiragino Sans GB"',
+          '"Microsoft YaHei"',
+          '"Noto Sans SC"',
+          'sans-serif',
+        ],
         sans: [
-          'ui-sans-serif',
-          'system-ui',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"Segoe UI"',
+          '"General Sans"',
           '"PingFang SC"',
           '"Hiragino Sans GB"',
           '"Microsoft YaHei"',
@@ -20,12 +24,10 @@ export default {
           'sans-serif',
         ],
         mono: [
+          '"JetBrains Mono"',
           'ui-monospace',
           'SFMono-Regular',
-          '"JetBrains Mono"',
-          '"Cascadia Mono"',
           'Menlo',
-          'Monaco',
           'Consolas',
           'monospace',
         ],

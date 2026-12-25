@@ -1,125 +1,415 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import { site } from '../data/site';
 import { projects } from '../data/projects';
 import { formatDate, getPublishedPosts } from '../utils/posts';
+import { getGithubStats } from '../utils/github';
 
 const posts = await getPublishedPosts();
-const recentPosts = posts.slice(0, 5);
+const latestPost = posts[0] ?? null;
 const featuredProjects = projects.filter((project) => project.featured);
+const stats = await getGithubStats();
+
+const marqueeItems = [
+  'AI TOOLS',
+  'MULTI-AGENT',
+  'LINUX',
+  'RUST',
+  'DEVOPS',
+  'HARDWARE',
+  'OPEN SOURCE',
+  'AUTOMATION',
+];
+
+const stack = [
+  'TypeScript',
+  'Rust',
+  'Go',
+  'Python',
+  'Linux',
+  'Docker',
+  'Kubernetes',
+  'GitHub Actions',
+  'Astro',
+  'Tauri',
+  'ESP32',
+  'MicroPython',
+  'AI Agents',
+];
+
+const nowProjects = featuredProjects.slice(0, 4);
+const heroLetters = site.name.toUpperCase().split('');
 ---
 
 <BaseLayout canonicalPath="/">
-  <section class="space-y-5">
-    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--fg)]">
-      {site.name}
-    </h1>
-    <p class="text-[15px] sm:text-base text-[var(--fg-secondary)] leading-[1.82] max-w-2xl">
-      上班族，平时折腾 AI 工具、多 Agent 开发工作流与顺手的自用小软件。把真正跑通的经验写下来，替时间有限的同行筛掉一点噪音。短想法通常发在 X，这里放精选文章、开源项目和自用工具栈。
-    </p>
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm pt-1">
-      <a
-        href={site.xUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        X {site.xHandle} ↗
-      </a>
-      <a
-        href={site.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        GitHub ↗
-      </a>
-      <a
-        href={site.blogUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        技术博客 ↗
-      </a>
-      <a
-        href={site.rssPath}
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        RSS
-      </a>
-      <a
-        href="/about"
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        关于与工具栈 →
-      </a>
+  <section class="hero" id="top">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-spotlight" aria-hidden="true"></div>
+
+    <div class="hero-inner container-site">
+      <div class="hero-topline">
+        <span class="mono-label">
+          <span class="status-dot" aria-hidden="true"></span>
+          OPEN SOURCE / {stats.repos} REPOS
+        </span>
+        <span class="mono-label hide-mobile">DEVELOPER / DEVOPS / AI TOOLING</span>
+      </div>
+
+      <div class="hero-main">
+        <h1 class="hero-name" aria-label={site.name}>
+          {
+            heroLetters.map((letter, index) => (
+              <span
+                class="hero-letter"
+                style={`--i:${index}`}
+                aria-hidden="true"
+              >
+                {letter}
+              </span>
+            ))
+          }
+        </h1>
+
+        <p class="hero-lead">把复杂系统，<br />做成顺手的工具。</p>
+        <p class="hero-sub">
+          开发者 / 运维。折腾 AI 工具、多 Agent 工作流与自用小软件。把真正跑通的经验写下来，替时间有限的同行筛掉一点噪音。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">
+            查看作品 <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            href={site.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={site.blogUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            技术博客 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <a href="#work" class="scroll-cue">
+          <span class="scroll-line" aria-hidden="true"></span>
+          SCROLL TO EXPLORE
+        </a>
+        <div class="hero-meta">
+          <span class="mono-label">SINCE {stats.since}</span>
+          <span class="mono-label">
+            LOCAL TIME <span data-local-time>--:--</span> · UTC+8
+          </span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="border-t border-[var(--border)] pt-10 mt-12">
-    <div class="flex items-baseline justify-between gap-4 mb-2">
-      <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)]">
-        近期文章
-      </h2>
-      <a
-        href="/posts"
-        class="text-xs text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
-      >
-        本站文章 →
-      </a>
-    </div>
-    <p class="mb-6 text-sm leading-relaxed text-[var(--fg-secondary)]">
-      完整的实践笔记与排障记录收在<a
-        href={site.blogUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors"
-      >技术博客 ↗</a>。
-    </p>
-
-    <div class="divide-y divide-[var(--border)]">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
       {
-        recentPosts.map((post) => (
-          <article class="py-4 first:pt-0 last:pb-0">
-            <a href={`/posts/${post.id}`} class="group block space-y-1.5">
-              <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                <time
-                  datetime={post.data.date.toISOString()}
-                  class="font-mono text-xs text-[var(--fg-muted)] tabular-nums shrink-0 sm:w-24"
-                >
-                  {formatDate(post.data.date)}
-                </time>
-                <h3 class="text-[15px] font-medium text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
-                  {post.data.title}
-                </h3>
-              </div>
-              <p class="text-sm text-[var(--fg-secondary)] leading-relaxed sm:pl-[7.25rem]">
-                {post.data.description}
-              </p>
-            </a>
-          </article>
-        ))
+        [0, 1].map(() =>
+          marqueeItems.map((item, index) => (
+            <span
+              class:list={['marquee-item', index % 2 === 1 && 'is-outline']}
+            >
+              {item}
+              <span class="marquee-star">✦</span>
+            </span>
+          )),
+        )
       }
     </div>
+  </div>
+
+  <section class="section" id="work">
+    <div class="container-site">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="mono-label"><span class="accent">01</span> / SELECTED WORK</p>
+          <h2 class="section-title">把想法做成<br />能跑的东西。</h2>
+        </div>
+        <p class="section-desc">
+          从硬件到桌面，从 CLI 到 Agent 工作流。每一个都在真实环境里跑过，也都能直接打开看。
+        </p>
+      </div>
+
+      <div class="work-list" data-work-list>
+        {
+          featuredProjects.map((project, index) => (
+            <a
+              class="work-row"
+              href={project.url ?? project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-work-row
+            >
+              <span class="work-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="work-title">{project.name}</span>
+              <span class="work-meta">
+                {project.kicker ?? project.tags.slice(0, 3).join(' / ')}
+              </span>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="work-preview" data-work-preview aria-hidden="true">
+        {
+          featuredProjects.map(
+            (project, index) =>
+              project.cover && (
+                <img
+                  src={project.cover.src}
+                  alt=""
+                  data-work-image={index}
+                  class:list={[index === 0 && 'is-active']}
+                  loading="eager"
+                  decoding="async"
+                />
+              ),
+          )
+        }
+      </div>
+
+      <div class="work-cards">
+        {
+          featuredProjects.map((project, index) => (
+            <article
+              class="work-card"
+            >
+              {project.cover && (
+                <img
+                  src={project.cover.src}
+                  alt={project.cover.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <div class="work-card-body">
+                <div class="work-card-top">
+                  <span class="mono-label accent">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="mono-label">{project.status}</span>
+                </div>
+                <h3 class="work-card-title">
+                  <a
+                    href={project.url ?? project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {project.name}
+                  </a>
+                </h3>
+                <p class="work-card-desc">{project.description}</p>
+                <div class="work-card-tags">
+                  {project.tags.map((tag) => <span>{tag}</span>)}
+                </div>
+                <div class="work-card-links">
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-arrow"
+                  >
+                    源码 <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link-arrow"
+                    >
+                      {project.urlLabel ?? '访问项目'}
+                      <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="section-foot" data-reveal>
+        <a href="/projects" class="link-arrow">
+          全部项目 <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
   </section>
 
-  <section class="border-t border-[var(--border)] pt-10 mt-12">
-    <div class="flex items-baseline justify-between gap-4 mb-6">
-      <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)]">
-        精选项目
-      </h2>
-      <a
-        href="/projects"
-        class="text-xs text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
-      >
-        全部项目 →
-      </a>
-    </div>
+  <section class="section" id="about">
+    <div class="container-site">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="mono-label"><span class="accent">02</span> / ABOUT</p>
+          <h2 class="section-title">系统之外，<br />是个爱折腾的人。</h2>
+        </div>
+        <p class="section-desc">
+          白天维护系统，晚上写工具。喜欢把重复的事情自动化，也喜欢把复杂的东西做得顺手。
+        </p>
+      </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      <div class="bento">
+        <article class="bento-card span-7" data-reveal>
+          <p class="mono-label accent">WHOAMI</p>
+          <p class="bento-lead">开发者 / 运维。</p>
+          <p class="bento-text">
+            我是 YangYuS8，一名开发者 / 运维。平时折腾 AI 工具、多 Agent 开发工作流与自用小软件，也把真正跑通的配置和排障过程写下来。这个站点放精选项目、长期实践和一点设计上的想法。
+          </p>
+          <a href="/about" class="link-arrow">
+            关于与工具栈 <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <span class="bento-watermark" aria-hidden="true">Y8</span>
+        </article>
+
+        <article class="bento-card span-5" data-reveal style="--d:80ms">
+          <p class="mono-label accent">OPEN SOURCE</p>
+          <div class="stats-grid">
+            <div>
+              <div class="stat-number" data-count={stats.repos}>{stats.repos}</div>
+              <div class="stat-label">REPOS</div>
+            </div>
+            <div>
+              <div class="stat-number" data-count={stats.stars}>{stats.stars}</div>
+              <div class="stat-label">STARS</div>
+            </div>
+            <div>
+              <div class="stat-number" data-count={stats.followers}>{stats.followers}</div>
+              <div class="stat-label">FOLLOWERS</div>
+            </div>
+          </div>
+          <p class="bento-note">GitHub @{site.githubHandle} · since {stats.since}</p>
+        </article>
+
+        <article class="bento-card span-5" data-reveal style="--d:140ms">
+          <p class="mono-label accent">STACK</p>
+          <div class="stack-chips">
+            {stack.map((item) => <span class="stack-chip">{item}</span>)}
+          </div>
+        </article>
+
+        <article class="bento-card span-7" data-reveal style="--d:200ms">
+          <p class="mono-label accent">NOW</p>
+          <div class="now-list">
+            {
+              nowProjects.map((project) => (
+                <a
+                  class="now-item"
+                  href={project.url ?? project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="now-dot" aria-hidden="true"></span>
+                  <span class="now-title">{project.name}</span>
+                  <span class="now-meta">{project.kicker ?? project.status}</span>
+                  <span class="now-arrow" aria-hidden="true">↗</span>
+                </a>
+              ))
+            }
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="writing">
+    <div class="container-site">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="mono-label"><span class="accent">03</span> / WRITING</p>
+          <h2 class="section-title">写下来，<br />才算真的跑通。</h2>
+        </div>
+        <p class="section-desc">
+          实践笔记、排障记录与建站手记。更完整的长期内容收在技术博客。
+        </p>
+      </div>
+
+      {
+        latestPost && (
+          <a class="post-feature" href={`/posts/${latestPost.id}`} data-reveal>
+            <div class="post-feature-meta">
+              <span class="mono-label accent">LATEST</span>
+              <time datetime={latestPost.data.date.toISOString()} class="mono-label">
+                {formatDate(latestPost.data.date)}
+              </time>
+              <span class="mono-label">{latestPost.data.tags.join(' / ')}</span>
+            </div>
+            <h3 class="post-feature-title">{latestPost.data.title}</h3>
+            <p class="post-feature-desc">{latestPost.data.description}</p>
+            <div class="post-feature-tags">
+              {latestPost.data.tags.map((tag) => <span>#{tag}</span>)}
+            </div>
+            <span class="post-feature-arrow" aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+
+      <div class="writing-links" data-reveal>
+        <a href="/posts" class="link-arrow">
+          全部文章 <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          href={site.blogUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-arrow"
+        >
+          技术博客 <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href={site.rssPath} class="link-arrow">RSS</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="container-site">
+      <p class="mono-label accent" data-reveal>04 / CONTACT</p>
+      <h2 class="contact-title" data-reveal>
+        一起做点<br /><span class="accent">有意思的东西。</span>
+      </h2>
+      <div class="contact-links" data-reveal>
+        <a
+          href={site.xUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          X {site.xHandle} <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={site.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={site.blogUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost"
+        >
+          技术博客 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import '../scripts/hero';
+</script>
