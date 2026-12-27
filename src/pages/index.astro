@@ -1,125 +1,105 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Cover from '../components/Cover.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../data/site';
 import { projects } from '../data/projects';
-import { formatDate, getPublishedPosts } from '../utils/posts';
+import posts from '../data/blog.json';
 
-const posts = await getPublishedPosts();
-const recentPosts = posts.slice(0, 5);
-const featuredProjects = projects.filter((project) => project.featured);
+import Activity from '../components/Activity.astro';
+import progress from '../data/progress.json';
+import { rank } from '../data/activity.mjs';
+
+const highlights: typeof projects = rank(projects, progress).slice(0, 3);
 ---
 
-<BaseLayout canonicalPath="/">
-  <section class="space-y-5">
-    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--fg)]">
-      {site.name}
-    </h1>
-    <p class="text-[15px] sm:text-base text-[var(--fg-secondary)] leading-[1.82] max-w-2xl">
-      上班族，平时折腾 AI 工具、多 Agent 开发工作流与顺手的自用小软件。把真正跑通的经验写下来，替时间有限的同行筛掉一点噪音。短想法通常发在 X，这里放精选文章、开源项目和自用工具栈。
-    </p>
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm pt-1">
-      <a
-        href={site.xUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        X {site.xHandle} ↗
-      </a>
-      <a
-        href={site.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        GitHub ↗
-      </a>
-      <a
-        href={site.blogUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        技术博客 ↗
-      </a>
-      <a
-        href={site.rssPath}
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        RSS
-      </a>
-      <a
-        href="/about"
-        class="text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
-      >
-        关于与工具栈 →
-      </a>
+<BaseLayout canonicalPath="/" cover>
+  <Cover />
+  <section data-activity id="projects" aria-labelledby="project-title" tabindex="-1">
+    <img class="wire" src="/images/notes-wire.webp" alt="" width="967" height="201" />
+    <div class="page-width">
+      <header>
+        <h2 class="page-title" id="project-title">项目进展</h2>
+        <ThemeToggle />
+      </header>
+      <ul>
+        {highlights.map(project => <ProjectRow project={project} />)}
+      </ul>
+      <nav aria-label="浏览项目">
+        <a href="/projects/">全部项目（{projects.length}）→</a>
+        <a href="#blog">最近文章 ↓</a>
+      </nav>
     </div>
   </section>
-
-  <section class="border-t border-[var(--border)] pt-10 mt-12">
-    <div class="flex items-baseline justify-between gap-4 mb-2">
-      <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)]">
-        近期文章
-      </h2>
-      <a
-        href="/posts"
-        class="text-xs text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
-      >
-        本站文章 →
-      </a>
-    </div>
-    <p class="mb-6 text-sm leading-relaxed text-[var(--fg-secondary)]">
-      完整的实践笔记与排障记录收在<a
-        href={site.blogUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors"
-      >技术博客 ↗</a>。
-    </p>
-
-    <div class="divide-y divide-[var(--border)]">
-      {
-        recentPosts.map((post) => (
-          <article class="py-4 first:pt-0 last:pb-0">
-            <a href={`/posts/${post.id}`} class="group block space-y-1.5">
-              <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                <time
-                  datetime={post.data.date.toISOString()}
-                  class="font-mono text-xs text-[var(--fg-muted)] tabular-nums shrink-0 sm:w-24"
-                >
-                  {formatDate(post.data.date)}
-                </time>
-                <h3 class="text-[15px] font-medium text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
-                  {post.data.title}
-                </h3>
-              </div>
-              <p class="text-sm text-[var(--fg-secondary)] leading-relaxed sm:pl-[7.25rem]">
-                {post.data.description}
-              </p>
+  <div id="notes" tabindex="-1">
+    <section class="page-width" id="blog" aria-labelledby="blog-title" tabindex="-1">
+      <header>
+        <h2 class="page-title" id="blog-title">最近文章</h2>
+        <a href={site.archiveUrl} target="_blank" rel="noopener noreferrer">查看全部 ↗</a>
+      </header>
+      <ul>
+        {posts.map(({ title, date, url }) => (
+          <li>
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              <time datetime={date}>{date.replaceAll('-', '.')}</time>
+              <span class="entry-title">{title}</span>
+              <span aria-hidden="true">↗</span>
             </a>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="border-t border-[var(--border)] pt-10 mt-12">
-    <div class="flex items-baseline justify-between gap-4 mb-6">
-      <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--fg-muted)]">
-        精选项目
-      </h2>
-      <a
-        href="/projects"
-        class="text-xs text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
-      >
-        全部项目 →
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {featuredProjects.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
+          </li>
+        ))}
+      </ul>
+      <nav aria-label="返回">
+        <a href="#projects">项目进展 ↑</a>
+        <a href="#cover">回到封面 ↑</a>
+      </nav>
+    </section>
+  </div>
+  <Activity />
 </BaseLayout>
+
+<style>
+  [tabindex="-1"] { outline: none; }
+  .wire {
+    --wire-gutter: max(6%, (100% - 60rem) / 2);
+    margin-left: var(--wire-gutter);
+    width: calc(100% - var(--wire-gutter));
+    max-width: none;
+    height: clamp(4rem, 17svh, 14vw);
+    margin-bottom: clamp(1.75rem, 5svh, 4.5rem);
+    object-fit: fill;
+    mix-blend-mode: multiply;
+    filter: contrast(1.08) invert(1) saturate(.54);
+  }
+  :global(.dark) .wire { mix-blend-mode: screen; filter: contrast(1.08) hue-rotate(192deg) saturate(.6); }
+  #blog { padding-block: clamp(3rem, 7svh, 5rem); }
+  header, nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  header { margin-bottom: clamp(1rem, 3svh, 2rem); }
+  header :global(button) { width: 44px; height: 44px; }
+  h2 { font-weight: 700; line-height: 1.15; }
+  ul { border-bottom: 1px solid var(--border-strong); }
+  nav, header a { font-size: .9375rem; color: var(--fg-secondary); }
+  nav { margin-top: .5rem; }
+  nav a, header a { padding-block: .75rem; }
+  a:hover, a:focus-visible { color: var(--accent); }
+  #blog li { border-top: 1px solid var(--border-strong); }
+  #blog li a {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.375rem;
+  }
+  .entry-title { word-break: keep-all; overflow-wrap: anywhere; }
+  time { color: var(--fg-secondary); font: var(--meta)/1.6 Consolas, monospace; }
+  @media (max-width: 760px) {
+    .wire { height: 19vw; margin-bottom: 4svh; }
+    #blog li a { grid-template-columns: 1fr auto; gap: .35rem .625rem; padding-block: 1rem; }
+    time { grid-column: 1 / -1; }
+    nav, header a { font-size: .875rem; }
+  }
+  @media (max-height: 680px) {
+    .wire { height: 12svh; margin-bottom: 2svh; }
+    header { margin-bottom: .5rem; }
+  }
+</style>

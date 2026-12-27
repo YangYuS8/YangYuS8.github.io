@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  const original = site.githubUrl + '/YangYuS8.github.io/blob/d453147e17e273679263961dcb8111c4d1a978ec/src/content/posts/rebuilding-my-personal-site.md';
+  return [
+    { params: { legacy: 'about' }, props: { href: '/#about', label: '关于我 · YangYuS8' } },
+    { params: { legacy: 'posts' }, props: { href: site.archiveUrl, label: '技术博客归档' } },
+    { params: { legacy: 'posts/rebuilding-my-personal-site' }, props: { href: original, label: '在 GitHub 查看旧站原文' } },
+  ];
+}
+
+const { href, label } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="refresh" content={`0;url=${href}`} />
+    <title>{label}</title>
+  </head>
+  <body><a href={href}>{label}</a></body>
+</html>

@@ -5,22 +5,21 @@ import { site } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
+  cover?: boolean;
   title?: string;
   description?: string;
-  ogType?: 'website' | 'article';
   canonicalPath?: string;
 }
 
 const {
+  cover = false,
   title,
   description = site.description,
-  ogType = 'website',
   canonicalPath = Astro.url.pathname,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonicalUrl = new URL(canonicalPath, site.url).toString();
-const rssUrl = new URL(site.rssPath, site.url).toString();
 ---
 
 <!doctype html>
@@ -32,12 +31,14 @@ const rssUrl = new URL(site.rssPath, site.url).toString();
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title={site.name} href={rssUrl} />
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
 
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content={ogType} />
+    <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={site.name} />
 
@@ -53,9 +54,9 @@ const rssUrl = new URL(site.rssPath, site.url).toString();
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)] antialiased">
-    <Header />
-    <main class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
+  <body class="min-h-screen flex flex-col antialiased">
+    {!cover && <Header />}
+    <main class:list={['flex-1', cover ? 'w-full' : 'page-width page-main']}>
       <slot />
     </main>
     <Footer />

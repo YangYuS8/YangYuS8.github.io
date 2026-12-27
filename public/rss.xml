@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>YangYuS8 · 旧站订阅</title>
+    <link>https://blog.yangyus8.top/</link>
+    <description>个人站已停止更新此订阅。技术博客的订阅地址为 https://blog.yangyus8.top/rss.xml</description>
+    <item>
+      <title>后续文章请订阅技术博客</title>
+      <link>https://blog.yangyus8.top/rss.xml</link>
+      <guid isPermaLink="false">yangyus8.top/feed-closed</guid>
+      <description>请在阅读器中添加 https://blog.yangyus8.top/rss.xml</description>
+    </item>
+  </channel>
+</rss>

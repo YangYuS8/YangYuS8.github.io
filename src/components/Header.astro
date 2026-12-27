@@ -5,42 +5,80 @@ import { site } from '../data/site';
 const pathname = Astro.url.pathname;
 
 const navItems = [
-  { label: '文章', href: '/posts', active: pathname.startsWith('/posts') },
-  { label: '项目', href: '/projects', active: pathname.startsWith('/projects') },
-  { label: '关于', href: '/about', active: pathname.startsWith('/about') },
+  { label: '项目进展', href: '/projects/', active: pathname.startsWith('/projects') },
+  { label: '最近文章', href: '/#blog' },
+  { label: '关于我', href: '/#about' },
   { label: '技术博客', href: site.blogUrl, external: true },
 ];
 ---
 
-<header class="border-b border-[var(--border)]">
-  <div class="max-w-3xl mx-auto px-3 min-[360px]:px-5 sm:px-6 h-16 flex items-center justify-between gap-2">
-    <a
-      href="/"
-      class="font-semibold tracking-tight text-[15px] text-[var(--fg)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0"
-    >
-      {site.name}
+<header class="site-header">
+  <div class="page-width">
+    <a href="/" class="signature" aria-label={site.name}>
+      <span class="mark" aria-hidden="true"></span>
+      <span>{site.name.slice(0, -1)}<span class="accent">{site.name.slice(-1)}</span></span>
     </a>
-
-    <nav aria-label="主导航" class="flex items-center gap-2 min-[360px]:gap-4 sm:gap-6 shrink-0">
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            target={item.external ? '_blank' : undefined}
-            rel={item.external ? 'noopener noreferrer' : undefined}
-            aria-current={item.active ? 'page' : undefined}
-            class:list={[
-              'text-sm whitespace-nowrap transition-colors',
-              item.active
-                ? 'text-[var(--fg)] font-medium underline decoration-[var(--accent)] decoration-2 underline-offset-[6px]'
-                : 'text-[var(--fg-secondary)] hover:text-[var(--fg)]',
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
+    <nav aria-label="主导航">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+          aria-current={item.active ? 'page' : undefined}
+        >{item.label}</a>
+      ))}
       <ThemeToggle />
     </nav>
   </div>
 </header>
+
+<style>
+  .site-header { container-type: inline-size; border-bottom: 1px solid var(--border); }
+  .page-width, .signature, nav, nav a { display: flex; align-items: center; }
+  .page-width {
+    min-height: 4.875rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 .5rem;
+  }
+  .signature {
+    gap: .75rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    min-height: 2.75rem;
+  }
+  .mark {
+    width: 2.25rem;
+    height: 2.1875rem;
+    background: var(--fg);
+    mask: url('/brand/ink.svg') center / contain no-repeat;
+  }
+  .accent, .signature:hover { color: var(--accent); }
+  nav { flex-wrap: wrap; gap: 0 1.9375rem; color: var(--fg-secondary); font-size: .9375rem; }
+  nav a { min-height: 2.75rem; }
+  nav a[aria-current], nav a:hover { color: var(--fg); }
+  nav a[aria-current] {
+    text-decoration: underline 2px var(--accent);
+    text-underline-offset: .4em;
+    font-weight: 500;
+  }
+  @media (max-width: 43.125rem) {
+    .page-width { min-height: 4.1875rem; }
+    .signature { gap: .4375rem; font-size: .9375rem; }
+    .mark { width: 1.625rem; height: 1.5625rem; }
+    nav { gap: 0 .8125rem; font-size: .875rem; }
+  }
+  @media (max-width: 23.5rem) {
+    .page-width { --gutter: .75rem; }
+    .signature { gap: .3rem; }
+    nav { column-gap: clamp(.375rem, 15vw - 2.625rem, .75rem); }
+  }
+  @container (max-width: 34rem) {
+    .page-width { --gutter: 1.25rem; padding-block: .25rem; position: relative; }
+    nav { width: 100%; justify-content: space-between; column-gap: .375rem; }
+  }
+  @container (max-width: 22rem) {
+    nav :global(button) { position: absolute; right: 0; top: .625rem; }
+  }
+</style>

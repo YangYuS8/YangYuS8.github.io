@@ -6,12 +6,19 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "sync:blog": "node scripts/sync-blog.mjs",
+    "prebuild": "npm run sync:projects && npm run sync:blog",
+    "test": "node --test scripts/blog.test.mjs scripts/activity.test.mjs",
+    "sync:projects": "node scripts/sync-projects.mjs"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
-    "astro": "^5.7.0"
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@phosphor-icons/core": "^2.1.1",
+    "astro": "^5.7.0",
+    "fast-xml-parser": "^5.12.1",
+    "fast-xml-validator": "^1.4.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

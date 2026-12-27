@@ -4,14 +4,8 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://yangyus8.top',
-  integrations: [tailwind(), sitemap()],
-  markdown: {
-    shikiConfig: {
-      themes: {
-        light: 'github-light',
-        dark: 'github-dark',
-      },
-      wrap: false,
-    },
-  },
+  integrations: [
+    tailwind(),
+    sitemap({ filter: url => ['/', '/projects/', '/projects'].includes(new URL(url).pathname) }),
+  ],
 });

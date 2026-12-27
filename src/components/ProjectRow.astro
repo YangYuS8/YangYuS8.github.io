@@ -1,0 +1,63 @@
+---
+import type { Project } from '../data/projects';
+import progress from '../data/progress.json';
+import { caption } from '../data/activity.mjs';
+interface Props { project: Project }
+const { project } = Astro.props;
+const name = project.repo.split('/').pop() as keyof typeof progress;
+const { event } = progress[name];
+const date = event.at.slice(0,10);
+---
+<li data-repo={name}>
+  <div class="identity">
+    <a class="project" href={project.url ?? project.repo} target="_blank" rel="noopener noreferrer">
+      <strong>{project.shortName ?? project.name}</strong>
+      <span>{project.summary}</span>
+    </a>
+    <a class="source" hidden={!project.url} href={project.url ? project.repo : undefined} target="_blank" rel="noopener noreferrer"
+       aria-label={project.name+' 源码'}>源码 ↗</a>
+  </div>
+  <a class="progress" href={project.repo+'/'+event.path} target="_blank" rel="noopener noreferrer" title={event.title}>
+    <span class="meta"><b>{caption(event)}</b><time datetime={event.at}>{date.replaceAll('-', '.')}</time></span>
+    <span class="subject">{event.title}</span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+</li>
+
+<style>
+  li {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0,1fr);
+    gap: 2.25rem;
+    padding-block: 1.125rem;
+    border-top: 1px solid var(--border-strong);
+    overflow-wrap: anywhere;
+  }
+  .identity { position: relative; }
+  .project { display: block; }
+  strong { font: 600 1rem/1.45 system-ui,sans-serif; letter-spacing: -.025em; }
+  .project span { display: block; font-size: .875rem; margin-top: .375rem; color: var(--fg-secondary); text-wrap: pretty; }
+  .source { position: absolute; right: 0; top: 0; line-height: 1.5rem; font-size: .8125rem; color: var(--fg-muted); }
+  .progress { position: relative; padding-right: 1.625rem; }
+  .meta { display: flex; align-items: center; column-gap: .85rem; font-size: .8125rem; line-height: 1.45rem; }
+  b { font-weight: 500; color: var(--accent); }
+  time { font-family: Consolas, monospace; color: var(--fg-muted); }
+  .subject {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: .375rem;
+    font-size: .9375rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .arrow { position: absolute; right: 0; top: 0; color: var(--accent); }
+  a:is(:hover,:focus-visible) { color: var(--accent); }
+  @media (max-width: 44rem) {
+    li { grid-template-columns: minmax(0,1fr); gap: .65rem; padding-block: 1rem; }
+    .project span { margin-top: .15rem; }
+    .subject { font-size: .875rem; margin-top: .125rem; -webkit-line-clamp: 3; }
+    .progress { padding-right: 0; }
+  }
+</style>

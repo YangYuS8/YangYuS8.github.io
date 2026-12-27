@@ -1,0 +1,82 @@
+<script>
+  import { projects } from '../data/projects';
+  import snapshot from '../data/progress.json';
+  import { combine, caption, rank, refresh, hour } from '../data/activity.mjs';
+
+  type Data = typeof snapshot;
+  const key = 'silver-projects-v1';
+  const section = document.querySelector<HTMLElement>('[data-activity]')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('li[data-repo]')];
+  const home = section.id === 'projects';
+
+  function render(data: Data) {
+    const order = rank(projects, data);
+    rows.forEach((row,i) => {
+      const project = home ? order[i] : projects.find(p=>p.repo.endsWith('/'+row.dataset.repo))!;
+      const name = project.repo.split('/').pop() as keyof Data;
+      const {event} = data[name];
+      const link = row.querySelector<HTMLAnchorElement>('.progress')!;
+      if (link.getAttribute('href') === project.repo+'/'+event.path && link.title === event.title &&
+          row.querySelector('time')!.dateTime === event.at && row.querySelector('b')!.textContent === caption(event)) return;
+      row.dataset.repo = name;
+      row.querySelector<HTMLAnchorElement>('.project')!.href = project.url ?? project.repo;
+      row.querySelector('strong')!.textContent = project.shortName ?? project.name;
+      row.querySelector('.project span')!.textContent = project.summary;
+      const source = row.querySelector<HTMLAnchorElement>('.source')!;
+      source.hidden = !project.url;
+      if (project.url) source.href = project.repo;
+      else source.removeAttribute('href');
+      source.setAttribute('aria-label',project.name+' 源码');
+      link.href = project.repo+'/'+event.path;
+      link.title = event.title;
+      row.querySelector('.subject')!.textContent = event.title;
+      row.querySelector('b')!.textContent = caption(event);
+      const time = row.querySelector('time')!;
+      time.dateTime = event.at;
+      time.textContent = event.at.slice(0,10).replaceAll('-', '.');
+    });
+  }
+
+  let local = {data:snapshot, retry:0};
+  let busy = false;
+  function read() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(key) || '{}');
+      if (cached.retry > local.retry && cached.retry < Date.now()+24*hour) {
+        local = {data:combine(snapshot, cached.data, Date.now()) as Data, retry:cached.retry};
+      }
+    } catch { /* Private browsing can restrict storage. */ }
+  }
+  function paint() {
+    if (rows.some(row=>row.contains(document.activeElement))) {
+      section.addEventListener('focusout',()=>requestAnimationFrame(paint),{once:true});
+    } else render(local.data);
+  }
+  async function check() {
+    if (busy || document.hidden || !near) return;
+    read();
+    paint();
+    if (local.retry > Date.now()) return;
+    busy = true;
+    try {
+      const { data, retry } = await refresh(local.data);
+      // An overlapping tab may already have completed a later check.
+      read();
+      if (local.retry > Date.now()) return;
+      local = {data, retry};
+      try { localStorage.setItem(key,JSON.stringify(local)); } catch {}
+      paint();
+    } catch { local.retry = Date.now()+hour; }
+    finally { busy = false; }
+  }
+  let near = false;
+  const observer = new IntersectionObserver(([entry])=>{
+    near = entry.isIntersecting;
+    if (near) void check();
+  },{rootMargin:'-2px 0px'});
+  read();
+  paint();
+  observer.observe(section);
+  document.addEventListener('visibilitychange',check);
+  window.addEventListener('pageshow',check);
+</script>
