@@ -5,6 +5,7 @@ import { site } from '../data/site';
 import '../styles/global.css';
 
 import { language } from '../data/locale.mjs';
+import languageStart from '../scripts/language-start.js?raw';
 const { en, lang, zhPath, enPath } = language(Astro.url.pathname);
 
 interface Props {
@@ -30,6 +31,7 @@ const canonicalUrl = new URL(canonicalPath, site.url).toString();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={languageStart}></script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />

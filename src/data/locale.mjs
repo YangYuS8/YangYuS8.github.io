@@ -13,7 +13,11 @@ export function language(path) {
 }
 
 export function alternateHref(path, search, hash, section = '') {
-  const { alternate } = language(path);
+  const { alternate, en } = language(path);
+  if (!en && search) {
+    const params = search.slice(1).split('&').filter(p => p !== '__ys_lang=zh');
+    search = params.length ? '?' + params.join('&') : '';
+  }
   const anchor = section === '#blog' && hash === '#notes' ? hash : section || hash;
   return alternate + search + anchor;
 }
