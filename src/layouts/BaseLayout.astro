@@ -4,6 +4,9 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 
+import { language } from '../data/locale.mjs';
+const { en, lang, zhPath, enPath } = language(Astro.url.pathname);
+
 interface Props {
   cover?: boolean;
   title?: string;
@@ -14,16 +17,16 @@ interface Props {
 const {
   cover = false,
   title,
-  description = site.description,
+  description = en ? "Open source projects, development updates and recent articles by YangYuS8." : site.description,
   canonicalPath = Astro.url.pathname,
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const pageTitle = title ? `${title} · ${site.name}` : en ? 'YangYuS8 · Projects and articles' : site.name;
 const canonicalUrl = new URL(canonicalPath, site.url).toString();
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,6 +34,11 @@ const canonicalUrl = new URL(canonicalPath, site.url).toString();
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={site.url + zhPath} />
+    <link rel="alternate" hreflang="en" href={site.url + enPath} />
+    <link rel="alternate" hreflang="x-default" href={site.url + zhPath} />
+    <meta property="og:locale" content={en ? 'en_GB' : 'zh_CN'} />
+    <meta property="og:locale:alternate" content={en ? 'zh_CN' : 'en_GB'} />
     <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />

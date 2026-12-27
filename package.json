@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "sync:blog": "node scripts/sync-blog.mjs",
     "prebuild": "npm run sync:projects && npm run sync:blog",
-    "test": "node --test scripts/blog.test.mjs scripts/activity.test.mjs",
+    "test": "node --test scripts/blog.test.mjs scripts/activity.test.mjs scripts/locale.test.mjs",
     "sync:projects": "node scripts/sync-projects.mjs"
   },
   "dependencies": {

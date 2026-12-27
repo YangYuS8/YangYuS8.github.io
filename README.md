@@ -4,6 +4,12 @@
 
 Astro 静态个人站。封面右下角掀开可读「关于我」。首页列出最近有进展的三个项目和三篇文章，完整索引在 `/projects`。交互、数据依据、兼容链接及实测限制见 [design-qa.md](design-qa.md)。
 
+## 中文和英文
+
+中文使用 [首页](https://yangyus8.top/) 和 [项目索引](https://yangyus8.top/projects/)，英文使用 [Home](https://yangyus8.top/en/) 和 [Projects](https://yangyus8.top/en/projects/)。两种语言共用组件和数据快照。网址决定语言。切换链接在浏览器中保留查询参数和所在栏目，打开的背页对应 `#about`。
+
+新增项目时在 [语言数据](src/data/locale.mjs) 增加英文用途。项目状态与日期随页面语言显示，GitHub 原标题不翻译。技术博客仍发布中文原文，英文页的简短译名按原始标题匹配。未匹配时显示原题，链接始终指向原文。
+
 ## 本地开发
 
 使用 Node.js 22 和 npm。推送到 main 后，[Pages 工作流](.github/workflows/deploy.yml) 自动构建并部署 dist。

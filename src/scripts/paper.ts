@@ -56,6 +56,7 @@ export function bindPaper(root: HTMLElement, capture: () => HTMLCanvasElement) {
   const face = root.querySelector<HTMLElement>('.face')!;
   const paper = root.querySelector<HTMLElement>('#about')!;
   const knob = root.querySelector<HTMLButtonElement>('.peel')!;
+  const openLabel = knob.getAttribute('aria-label')!;
   paper.inert = true;
   const close = root.querySelector<HTMLAnchorElement>('.return')!;
   const sheet = root.querySelector<HTMLCanvasElement>('.curl')!;
@@ -113,7 +114,7 @@ export function bindPaper(root: HTMLElement, capture: () => HTMLCanvasElement) {
         ctx.fillText(node.data, 0, 0);
         ctx.restore();
       }
-      if (el.matches('.read,nav [target]')) {
+      if (el.matches('.read,nav [target]') && getComputedStyle(el, '::after').display !== 'none') {
         const rect = el.getBoundingClientRect();
         const border = parseFloat(css.borderBottomWidth);
         const side = parseFloat(css.fontSize);
@@ -178,7 +179,7 @@ export function bindPaper(root: HTMLElement, capture: () => HTMLCanvasElement) {
     if (next) face.inert = true;
     else paper.inert = true;
     knob.setAttribute('aria-expanded', String(next));
-    knob.setAttribute('aria-label', next ? '合上，回到封面' : '掀开，关于我');
+    knob.setAttribute('aria-label', next ? close.getAttribute('aria-label')! : openLabel);
     const start = performance.now();
     function step(now: number) {
       const t =
@@ -211,6 +212,7 @@ export function bindPaper(root: HTMLElement, capture: () => HTMLCanvasElement) {
       if (location.hash !== '#about') history.pushState(null, '', '#about');
     } else if (location.hash === '#about')
       history.replaceState(null, '', location.pathname + location.search + '#cover');
+    document.dispatchEvent(new Event('paperturn'));
     settle(next);
   }
   function cancel() {

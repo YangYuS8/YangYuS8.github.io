@@ -2,12 +2,20 @@ import { bindPaper } from './paper';
 import { metal, lightweight } from './renderer';
 
 export function mountCover(root: HTMLElement) {
+  const en = document.documentElement.lang === 'en';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const sculpture = root.querySelector<HTMLButtonElement>('#sculpture')!;
   const caption = root.querySelector('p')!;
   const description = caption.textContent;
   const slider = root.querySelector<HTMLInputElement>('#strands')!;
   const output = root.querySelector('output')!;
+  try {
+    const saved = Number(sessionStorage.getItem('silver-strands'));
+    if (Number.isInteger(saved) && saved >= +slider.min && saved <= +slider.max) {
+      slider.value = String(saved);
+      output.value = slider.value;
+    }
+  } catch {}
   let canvas = root.querySelector('canvas')!;
   let visible = true,
     held = false,
@@ -83,7 +91,7 @@ export function mountCover(root: HTMLElement) {
   }
   function showHint() {
     if (held || progress || !visible || document.hidden || root.hasAttribute('data-open')) return;
-    caption.textContent = '按住，看看我的签名。';
+    caption.textContent = en ? 'Hold to see my signature.' : '按住，看看我的签名。';
   }
   sculpture.addEventListener('pointerenter', (event) => {
     if (event.pointerType !== 'mouse' || held) return;
@@ -114,7 +122,7 @@ export function mountCover(root: HTMLElement) {
     dismissHint();
     if (held === active) return;
     held = active;
-    caption.textContent = held ? '松开，回到无限。' : description;
+    caption.textContent = held ? (en ? 'Release to return to infinity.' : '松开，回到无限。') : description;
     sculpture.setAttribute('aria-pressed', String(held));
     wake();
   }
@@ -161,7 +169,9 @@ export function mountCover(root: HTMLElement) {
   function tick() {
     const now = new Date();
     const value = timer ? now.toTimeString().slice(0, 8) : name;
-    clock.setAttribute('aria-label', timer ? `本地时间 ${value}，切换到 ${name}` : `${name}，切换到本地时间`);
+    clock.setAttribute('aria-label', en
+      ? (timer ? `Local time ${value}, show ${name}` : `${name}, show local time`)
+      : timer ? `本地时间 ${value}，切换到 ${name}` : `${name}，切换到本地时间`);
     clock.setAttribute('aria-pressed', String(!!timer));
     cards.forEach((card, i) => {
       const letter = card.querySelector('b')!;
@@ -212,6 +222,7 @@ export function mountCover(root: HTMLElement) {
   });
   wake();
   function update() {
+    try { sessionStorage.setItem('silver-strands', slider.value); } catch {}
     output.value = slider.value;
     wake();
   }

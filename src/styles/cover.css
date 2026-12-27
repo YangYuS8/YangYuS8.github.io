@@ -385,13 +385,17 @@ summary {
 #controls button {
   min-height: 44px;
 }
-.return {
+.paper-tools {
   position: absolute;
   z-index: 1;
   right: var(--inset);
   top: 3.5%;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
   border-radius: 2rem;
-  padding: 0.625rem 1rem;
+  padding-inline: .25rem;
+  font-weight: 500;
   background: #edf3f9ed;
   color: #24384c;
   font-size: 0.9375rem;
@@ -459,7 +463,13 @@ summary {
     grid-row: 2;
     justify-self: start;
   }
-  #cover nav a:last-child {
+  #cover nav a:nth-child(5) {
+    position: absolute;
+    grid-row: auto;
+    right: 3.1rem;
+    top: 0;
+  }
+  #cover nav a.language {
     grid-row: 1;
     grid-column: 4;
     justify-self: end;
@@ -501,7 +511,7 @@ summary {
     margin-right: 12%;
     width: 3rem;
   }
-  .return {
+  .paper-tools {
     right: 1%;
   }
   #cover header {
@@ -540,4 +550,25 @@ summary {
     bottom: 120%;
     right: 20%;
   }
+}
+
+#cover .language { color: var(--ice); }
+#cover .paper-tools .language { color: #215d92; }
+.return { padding: .625rem .75rem; min-height: 44px; }
+html[lang='en'] #cover .caption p { letter-spacing: .005em; }
+html[lang='en'] .letter { line-height: 1.65; }
+@media (max-width: 360px) {
+  #cover nav [target]::after { display: none; }
+  #cover nav a:nth-child(5) { right: 2.8rem; }
+}
+@media (max-height: 560px) and (min-width: 500px) and (orientation: landscape) {
+  #cover nav { gap: .8vw; margin-top: 0; }
+  #cover nav [target]::after { display: none; }
+  .paper-tools { right: 1%; }
+  .letter { padding-top: 4rem; }
+}
+
+@media (min-width: 500px) and (max-width: 558px) and (max-height: 560px) and (orientation: landscape) {
+  #cover header { inset-inline: 2%; }
+  #cover nav a:not(.language) { min-width: 0; }
 }

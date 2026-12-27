@@ -1,24 +1,26 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
+import Language from './Language.astro';
+import { language } from '../data/locale.mjs';
 
-const pathname = Astro.url.pathname;
+const { en, home, projects: indexPath } = language(Astro.url.pathname);
 
 const navItems = [
-  { label: '项目进展', href: '/projects/', active: pathname.startsWith('/projects') },
-  { label: '最近文章', href: '/#blog' },
-  { label: '关于我', href: '/#about' },
-  { label: '技术博客', href: site.blogUrl, external: true },
+  { label: en ? 'Projects' : '项目进展', href: indexPath, active: true },
+  { label: en ? 'Articles' : '最近文章', href: home + '#blog' },
+  { label: en ? 'About' : '关于我', href: home + '#about' },
+  { label: en ? 'Tech blog' : '技术博客', href: site.blogUrl, external: true },
 ];
 ---
 
 <header class="site-header">
   <div class="page-width">
-    <a href="/" class="signature" aria-label={site.name}>
+    <a href={home} class="signature" aria-label={site.name}>
       <span class="mark" aria-hidden="true"></span>
       <span>{site.name.slice(0, -1)}<span class="accent">{site.name.slice(-1)}</span></span>
     </a>
-    <nav aria-label="主导航">
+    <nav aria-label={en ? 'Main navigation' : '主导航'}>
       {navItems.map((item) => (
         <a
           href={item.href}
@@ -27,6 +29,7 @@ const navItems = [
           aria-current={item.active ? 'page' : undefined}
         >{item.label}</a>
       ))}
+      <Language />
       <ThemeToggle />
     </nav>
   </div>
@@ -55,7 +58,7 @@ const navItems = [
     mask: url('/brand/ink.svg') center / contain no-repeat;
   }
   .accent, .signature:hover { color: var(--accent); }
-  nav { flex-wrap: wrap; gap: 0 1.9375rem; color: var(--fg-secondary); font-size: .9375rem; }
+  nav { flex-wrap: wrap; gap: 0 1.4rem; color: var(--fg-secondary); font-size: .9375rem; }
   nav a { min-height: 2.75rem; }
   nav a[aria-current], nav a:hover { color: var(--fg); }
   nav a[aria-current] {
@@ -74,11 +77,12 @@ const navItems = [
     .signature { gap: .3rem; }
     nav { column-gap: clamp(.375rem, 15vw - 2.625rem, .75rem); }
   }
-  @container (max-width: 34rem) {
+  @container (max-width: 40rem) {
     .page-width { --gutter: 1.25rem; padding-block: .25rem; position: relative; }
     nav { width: 100%; justify-content: space-between; column-gap: .375rem; }
   }
-  @container (max-width: 22rem) {
+  @container (max-width: 40rem) {
+    nav :global(.language) { position: absolute; top: .25rem; right: 2.75rem; }
     nav :global(button) { position: absolute; right: 0; top: .625rem; }
   }
 </style>

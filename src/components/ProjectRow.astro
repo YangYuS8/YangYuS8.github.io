@@ -1,25 +1,27 @@
 ---
+import { dateText, projectSummary, sourceLabel, language } from '../data/locale.mjs';
 import type { Project } from '../data/projects';
 import progress from '../data/progress.json';
 import { caption } from '../data/activity.mjs';
+
+const { en } = language(Astro.url.pathname);
 interface Props { project: Project }
 const { project } = Astro.props;
 const name = project.repo.split('/').pop() as keyof typeof progress;
 const { event } = progress[name];
-const date = event.at.slice(0,10);
 ---
 <li data-repo={name}>
   <div class="identity">
     <a class="project" href={project.url ?? project.repo} target="_blank" rel="noopener noreferrer">
       <strong>{project.shortName ?? project.name}</strong>
-      <span>{project.summary}</span>
+      <span>{projectSummary(project, en)}</span>
     </a>
     <a class="source" hidden={!project.url} href={project.url ? project.repo : undefined} target="_blank" rel="noopener noreferrer"
-       aria-label={project.name+' 源码'}>源码 ↗</a>
+       aria-label={sourceLabel(project.name,en)}>{en ? 'Code' : '源码'} ↗</a>
   </div>
   <a class="progress" href={project.repo+'/'+event.path} target="_blank" rel="noopener noreferrer" title={event.title}>
-    <span class="meta"><b>{caption(event)}</b><time datetime={event.at}>{date.replaceAll('-', '.')}</time></span>
-    <span class="subject">{event.title}</span>
+    <span class="meta"><b>{caption(event,en)}</b><time datetime={event.at}>{dateText(event.at,en)}</time></span>
+    <span class="subject" lang={/[\u4e00-\u9fff]/.test(event.title) ? 'zh-CN' : undefined}>{event.title}</span>
     <span class="arrow" aria-hidden="true">↗</span>
   </a>
 </li>
@@ -39,7 +41,7 @@ const date = event.at.slice(0,10);
   .project span { display: block; font-size: .875rem; margin-top: .375rem; color: var(--fg-secondary); text-wrap: pretty; }
   .source { position: absolute; right: 0; top: 0; line-height: 1.5rem; font-size: .8125rem; color: var(--fg-muted); }
   .progress { position: relative; padding-right: 1.625rem; }
-  .meta { display: flex; align-items: center; column-gap: .85rem; font-size: .8125rem; line-height: 1.45rem; }
+  .meta { display: flex; align-items: center; flex-wrap: wrap; column-gap: .85rem; font-size: .8125rem; line-height: 1.45rem; }
   b { font-weight: 500; color: var(--accent); }
   time { font-family: Consolas, monospace; color: var(--fg-muted); }
   .subject {

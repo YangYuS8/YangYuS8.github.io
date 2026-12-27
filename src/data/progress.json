@@ -1,6 +1,6 @@
 {
   "monolith-crt": {
-    "checked": 1798408730143,
+    "checked": 1798414389357,
     "pushed": "2026-12-02T13:14:13Z",
     "event": {
       "kind": "merge",
@@ -10,7 +10,7 @@
     }
   },
   "SteamWrapper": {
-    "checked": 1798408730143,
+    "checked": 1798414389357,
     "pushed": "2026-12-01T22:36:05Z",
     "event": {
       "kind": "open",
@@ -20,7 +20,7 @@
     }
   },
   "lwe": {
-    "checked": 1798408730143,
+    "checked": 1798414389357,
     "pushed": "2026-11-16T08:53:03Z",
     "event": {
       "kind": "open",
@@ -30,17 +30,17 @@
     }
   },
   "YangYuS8.github.io": {
-    "checked": 1798408730143,
-    "pushed": "2026-12-25T09:38:49Z",
+    "checked": 1798414389357,
+    "pushed": "2026-12-27T22:32:10Z",
     "event": {
-      "kind": "open",
-      "at": "2026-12-25T09:38:32Z",
-      "title": "重构：高冲击力深色作品集个人主页",
-      "path": "pull/8"
+      "kind": "commit",
+      "at": "2026-12-27T22:32:04Z",
+      "title": "银墨封面掀页、GitHub 项目进展与最近文章",
+      "path": "commit/32c2e62a509de6a10eeddae03d3119708c12ccbf"
     }
   },
   "winenv": {
-    "checked": 1798408730143,
+    "checked": 1798414389357,
     "pushed": "2026-11-25T01:12:45Z",
     "event": {
       "kind": "release",
@@ -50,7 +50,7 @@
     }
   },
   "OpsPulse": {
-    "checked": 1798408754355,
+    "checked": 1798414389357,
     "pushed": "2026-05-02T17:36:51Z",
     "event": {
       "kind": "commit",
@@ -60,7 +60,7 @@
     }
   },
   "steam-download-direct-rules": {
-    "checked": 1798408730143,
+    "checked": 1798414389357,
     "pushed": "2026-04-29T12:17:52Z",
     "event": {
       "kind": "commit",
@@ -70,7 +70,7 @@
     }
   },
   "project-os-skills": {
-    "checked": 1798408754355,
+    "checked": 1798414389357,
     "pushed": "2026-07-07T04:49:55Z",
     "event": {
       "kind": "commit",
@@ -80,7 +80,7 @@
     }
   },
   "razers": {
-    "checked": 1798408730143,
+    "checked": 1798414389357,
     "pushed": "2026-12-27T20:03:14Z",
     "event": {
       "kind": "beta",

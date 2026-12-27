@@ -1,0 +1,22 @@
+---
+import { language } from '../data/locale.mjs';
+interface Props { section?: string }
+const { section = '' } = Astro.props;
+const { en, alternate } = language(Astro.url.pathname);
+const target = en ? 'zh-CN' : 'en';
+---
+<a class="language" href={alternate + section} lang={target} hreflang={target}
+   data-section={section} aria-label={en ? '切换至中文' : 'Switch to English'}>{en ? '中文' : 'EN'}</a>
+
+<script>
+  import { alternateHref } from '../data/locale.mjs';
+  function syncLinks() {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a.language')) {
+      link.href = alternateHref(location.pathname, location.search, location.hash, link.dataset.section);
+    }
+  }
+  syncLinks();
+  window.addEventListener('pageshow', syncLinks);
+  window.addEventListener('hashchange', syncLinks);
+  document.addEventListener('paperturn', syncLinks);
+</script>

@@ -99,8 +99,9 @@ export function select(name, branch, releases, pulls, commits, now) {
   return events.sort((a, b) => b.at.localeCompare(a.at))[0];
 }
 
-export function caption(event) {
-  return labels[event.kind] + (event.path.startsWith('pull/') ? ' · PR #' + event.path.slice(5) : '');
+export function caption(event, en = false) {
+  const english = { merge: 'Merged', open: 'Open', commit: 'Committed', release: 'Released', beta: 'Pre-release' };
+  return (en ? english : labels)[event.kind] + (event.path.startsWith('pull/') ? ' · PR #' + event.path.slice(5) : '');
 }
 
 export function rank(projects, data) {

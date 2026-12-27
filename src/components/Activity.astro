@@ -1,4 +1,6 @@
 <script>
+  import { dateText, projectSummary, sourceLabel, language } from '../data/locale.mjs';
+  const { en } = language(location.pathname);
   import { projects } from '../data/projects';
   import snapshot from '../data/progress.json';
   import { combine, caption, rank, refresh, hour } from '../data/activity.mjs';
@@ -17,23 +19,25 @@
       const {event} = data[name];
       const link = row.querySelector<HTMLAnchorElement>('.progress')!;
       if (link.getAttribute('href') === project.repo+'/'+event.path && link.title === event.title &&
-          row.querySelector('time')!.dateTime === event.at && row.querySelector('b')!.textContent === caption(event)) return;
+          row.querySelector('time')!.dateTime === event.at && row.querySelector('b')!.textContent === caption(event,en)) return;
       row.dataset.repo = name;
       row.querySelector<HTMLAnchorElement>('.project')!.href = project.url ?? project.repo;
       row.querySelector('strong')!.textContent = project.shortName ?? project.name;
-      row.querySelector('.project span')!.textContent = project.summary;
+      row.querySelector('.project span')!.textContent = projectSummary(project,en);
       const source = row.querySelector<HTMLAnchorElement>('.source')!;
       source.hidden = !project.url;
       if (project.url) source.href = project.repo;
       else source.removeAttribute('href');
-      source.setAttribute('aria-label',project.name+' 源码');
+      source.setAttribute('aria-label',sourceLabel(project.name,en));
       link.href = project.repo+'/'+event.path;
       link.title = event.title;
-      row.querySelector('.subject')!.textContent = event.title;
-      row.querySelector('b')!.textContent = caption(event);
+      const subject = row.querySelector<HTMLElement>('.subject')!;
+      subject.textContent = event.title;
+      subject.lang = /[\u4e00-\u9fff]/.test(event.title) ? 'zh-CN' : document.documentElement.lang;
+      row.querySelector('b')!.textContent = caption(event,en);
       const time = row.querySelector('time')!;
       time.dateTime = event.at;
-      time.textContent = event.at.slice(0,10).replaceAll('-', '.');
+      time.textContent = dateText(event.at,en);
     });
   }
 

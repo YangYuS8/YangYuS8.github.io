@@ -1,0 +1,122 @@
+---
+import Language from './Language.astro';
+import { language } from '../data/locale.mjs';
+import { dateText, articleTitles } from '../data/locale.mjs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cover from './Cover.astro';
+import ProjectRow from './ProjectRow.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+import posts from '../data/blog.json';
+import Activity from './Activity.astro';
+import progress from '../data/progress.json';
+import { rank } from '../data/activity.mjs';
+
+const { en, home, projects: indexPath } = language(Astro.url.pathname);
+
+
+const highlights: typeof projects = rank(projects, progress).slice(0, 3);
+---
+
+<BaseLayout canonicalPath={home} cover>
+  <Cover />
+  <section data-activity id="projects" aria-labelledby="project-title" tabindex="-1">
+    <img class="wire" src="/images/notes-wire.webp" alt="" width="967" height="201" />
+    <div class="page-width">
+      <header>
+        <h2 class="page-title" id="project-title">{en ? <><span class="prefix">Project </span>updates</> : '项目进展'}</h2>
+        <div class="tools"><Language section="#projects" /><ThemeToggle /></div>
+      </header>
+      <ul>
+        {highlights.map(project => <ProjectRow project={project} />)}
+      </ul>
+      <nav aria-label={en ? 'Browse projects' : '浏览项目'}>
+        <a href={indexPath}>{en ? `All projects (${projects.length}) ` : `全部项目（${projects.length}）`}→</a>
+        <a href="#blog">{en ? 'Latest articles' : '最近文章'} ↓</a>
+      </nav>
+    </div>
+  </section>
+  <div id="notes" tabindex="-1">
+    <section class="page-width" id="blog" aria-labelledby="blog-title" tabindex="-1">
+      <header>
+        <h2 class="page-title" id="blog-title">{en ? <><span class="prefix">Latest </span>articles</> : '最近文章'}</h2>
+        <div class="tools"><Language section="#blog" /><a href={site.archiveUrl} target="_blank" rel="noopener noreferrer">{en ? 'View all' : '查看全部'} ↗</a></div>
+      </header>
+      <ul>
+        {posts.map(({ title, date, url }) => (
+          <li>
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              <time datetime={date}>{dateText(date,en)}</time>
+              <span class="entry-title" lang={en && !articleTitles.has(title) ? 'zh-CN' : undefined}
+                title={en ? title : undefined}>{en ? articleTitles.get(title) ?? title : title}
+                {en && <small lang="en">In Chinese</small>}
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <nav aria-label={en ? 'Back' : '返回'}>
+        <a href="#projects">{en ? 'Project updates' : '项目进展'} ↑</a>
+        <a href="#cover">{en ? 'Back to cover' : '回到封面'} ↑</a>
+      </nav>
+    </section>
+  </div>
+  <Activity />
+</BaseLayout>
+
+<style>
+  .tools { display: flex; align-items: center; gap: .375rem; }
+  small { display: block; color: var(--fg-muted); font-size: var(--meta); margin-top: .25rem; }
+  :global(html[lang=en]) .entry-title { word-break: normal; }
+  @media (max-width: 365px) {
+    .prefix { display: none; }
+    h2::first-letter { text-transform: uppercase; }
+    header { gap: .25rem; }
+    header .tools { margin-left: auto; gap: 0; }
+  }
+  [tabindex="-1"] { outline: none; }
+  .wire {
+    --wire-gutter: max(6%, (100% - 60rem) / 2);
+    margin-left: var(--wire-gutter);
+    width: calc(100% - var(--wire-gutter));
+    max-width: none;
+    height: clamp(4rem, 17svh, 14vw);
+    margin-bottom: clamp(1.75rem, 5svh, 4.5rem);
+    object-fit: fill;
+    mix-blend-mode: multiply;
+    filter: contrast(1.08) invert(1) saturate(.54);
+  }
+  :global(.dark) .wire { mix-blend-mode: screen; filter: contrast(1.08) hue-rotate(192deg) saturate(.6); }
+  #blog { padding-block: clamp(3rem, 7svh, 5rem); }
+  header, nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  header { margin-bottom: clamp(1rem, 3svh, 2rem); }
+  header :global(button) { width: 44px; height: 44px; }
+  h2 { font-weight: 700; line-height: 1.15; }
+  ul { border-bottom: 1px solid var(--border-strong); }
+  nav, header a { font-size: .9375rem; color: var(--fg-secondary); }
+  nav { margin-top: .5rem; }
+  nav a, header a { padding-block: .75rem; }
+  a:hover, a:focus-visible { color: var(--accent); }
+  #blog li { border-top: 1px solid var(--border-strong); }
+  #blog li a {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.375rem;
+  }
+  .entry-title { word-break: keep-all; overflow-wrap: anywhere; }
+  time { color: var(--fg-secondary); font: var(--meta)/1.6 Consolas, monospace; }
+  @media (max-width: 760px) {
+    .wire { height: 19vw; margin-bottom: 4svh; }
+    #blog li a { grid-template-columns: 1fr auto; gap: .35rem .625rem; padding-block: 1rem; }
+    time { grid-column: 1 / -1; }
+    nav, header a { font-size: .875rem; }
+  }
+  @media (max-height: 680px) {
+    .wire { height: 12svh; margin-bottom: 2svh; }
+    header { margin-bottom: .5rem; }
+  }
+</style>

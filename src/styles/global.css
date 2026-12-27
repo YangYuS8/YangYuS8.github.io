@@ -124,3 +124,19 @@ html.dark {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+a.language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: .875rem;
+  line-height: 1.25;
+  color: var(--accent);
+  white-space: nowrap;
+}
+a.language:hover, a.language:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}

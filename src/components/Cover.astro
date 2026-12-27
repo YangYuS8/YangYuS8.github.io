@@ -1,48 +1,65 @@
 ---
+import Language from './Language.astro';
+import { language } from '../data/locale.mjs';
 import { site } from '../data/site';
 import '@fontsource-variable/dm-sans';
 import '../styles/cover.css';
+
+const { en } = language(Astro.url.pathname);
 ---
 <section id="cover" aria-label={site.name}>
   <div class="face">
   <header>
-    <button type="button" class="flaps" aria-label={`${site.name}，切换到本地时间`} aria-pressed="false">
+    <button type="button" class="flaps" aria-label={en ? 'YangYuS8, show local time' : 'YangYuS8，切换到本地时间'} aria-pressed="false">
       {[...site.name].map(char => <span aria-hidden="true"><b>{char}</b></span>)}
     </button>
-    <nav aria-label="主导航">
-      <a href="#projects">项目进展</a>
-      <a href="#blog">最近文章</a>
-      <a href="#about">关于我</a>
-      <a href={site.blogUrl} target="_blank" rel="noopener noreferrer">技术博客</a>
+    <nav aria-label={en ? 'Main navigation' : '主导航'}>
+      <a href="#projects">{en ? 'Projects' : '项目进展'}</a>
+      <a href="#blog">{en ? 'Articles' : '最近文章'}</a>
+      <a href="#about">{en ? 'About' : '关于我'}</a>
+      <a href={site.blogUrl} target="_blank" rel="noopener noreferrer">{en ? 'Tech blog' : '技术博客'}</a>
       <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <Language />
     </nav>
   </header>
-  <button type="button" id="sculpture" aria-label="按住写出银墨花押，松开回到无限。支持空格或回车。" aria-pressed="false">
+  <button type="button" id="sculpture" aria-label={en ? 'Hold to draw my signature. Release to restore the infinity symbol. Use Space or Enter.' : '按住写出银墨花押，松开回到无限。支持空格或回车。'} aria-pressed="false">
     <canvas aria-hidden="true"></canvas>
   </button>
   <div class="caption">
     <h1><span class="sr-only">{site.name} </span>Beyond the Surface<span>.</span></h1>
-    <p>写软件，也做些视觉实验。</p>
+    <p>{en ? 'Software and visual experiments.' : '写软件，也做些视觉实验。'}</p>
   </div>
-  <a class="read" href="#projects">项目进展</a>
+  <a class="read" href="#projects">{en ? 'Projects' : '项目进展'}</a>
   </div>
   <section id="about" aria-labelledby="about-title">
-    <a class="return" href="#cover" aria-label="合上，回到封面">合上 ×</a>
+    <div class="paper-tools">
+      <Language section="#about" />
+      <a class="return" href="#cover" aria-label={en ? 'Close and return to cover' : '合上，回到封面'}>{en ? 'Close' : '合上'} ×</a>
+    </div>
     <div class="paper">
       <div class="letter">
         <img src="/brand/ink.svg" width="72" height="70" alt="" />
-        <h2 id="about-title" tabindex="-1">关于我<span>.</span></h2>
-        <p>我是 YangYuS8，一名普通上班族。下班后，我喜欢折腾 AI 效率工具和多 Agent 工作流，也写些自己用得上的桌面和命令行小工具。</p>
-        <p>试了新工具，我常在 <a href={site.xUrl} target="_blank" rel="noopener noreferrer">X ↗</a> 上聊聊感受。具体怎么配、踩了什么坑，我都记在<a href={site.blogUrl} target="_blank" rel="noopener noreferrer">技术博客 ↗</a>里。</p>
+        <h2 id="about-title" tabindex="-1">{en ? 'About me' : '关于我'}<span>.</span></h2>
+        {en ? (
+          <>
+            <p>I’m YangYuS8. I work a regular office job. After hours, I experiment with AI productivity tools and multi-agent workflows, and build desktop apps and command-line tools for my own use.</p>
+            <p>I share first impressions on <a href={site.xUrl} target="_blank" rel="noopener noreferrer">X ↗</a>. I write about setup details and things that went wrong on my <a href={site.blogUrl} target="_blank" rel="noopener noreferrer">tech blog ↗</a>.</p>
+          </>
+        ) : (
+          <>
+            <p>我是 YangYuS8，一名普通上班族。下班后，我喜欢折腾 AI 效率工具和多 Agent 工作流，也写些自己用得上的桌面和命令行小工具。</p>
+            <p>试了新工具，我常在 <a href={site.xUrl} target="_blank" rel="noopener noreferrer">X ↗</a> 上聊聊感受。具体怎么配、踩了什么坑，我都记在<a href={site.blogUrl} target="_blank" rel="noopener noreferrer">技术博客 ↗</a>里。</p>
+          </>
+        )}
         <div class="paper-links">
           <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="#projects">项目进展 ↓</a>
+          <a href="#projects">{en ? 'Projects' : '项目进展'} ↓</a>
           <details>
-            <summary>调整银线</summary>
+            <summary>{en ? 'Strands' : '调整银线'}</summary>
             <div id="controls">
-              <label for="strands">线条数量 <output for="strands">16</output></label>
+              <label for="strands">{en ? 'Strand count' : '线条数量'} <output for="strands">16</output></label>
               <input id="strands" type="range" value="16" min="6" max="32" />
-              <button type="button" class="reset">还原</button>
+              <button type="button" class="reset">{en ? 'Reset' : '还原'}</button>
             </div>
           </details>
         </div>
@@ -50,7 +67,7 @@ import '../styles/cover.css';
     </div>
   </section>
   <canvas class="curl" aria-hidden="true"></canvas>
-  <button type="button" aria-controls="about" aria-expanded="false" aria-label="掀开，关于我" class="peel"><span>掀开，关于我</span></button>
+  <button type="button" aria-controls="about" aria-expanded="false" aria-label={en ? 'Lift the corner to read about me' : '掀开，关于我'} class="peel"><span>{en ? 'Lift for my bio' : '掀开，关于我'}</span></button>
   <noscript><style is:global>#cover:has(#about:target) .face, #cover .peel, #cover .curl { display:none } #about:not(:target) {visibility:hidden}</style></noscript>
 </section>
 
